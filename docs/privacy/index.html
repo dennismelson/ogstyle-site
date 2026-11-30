@@ -163,6 +163,7 @@
         <li>
           <!-- PF-28 -->
           Your name, mobile number, your role at the shop, and the services and hours you work.
+          The shop's owners and managers see your number.
         </li>
         <li>
           <!-- PF-28 -->
@@ -190,6 +191,12 @@
           <!-- PF-28: ShopExpense, DayClose -->
           The shop's daily expenses and cash counts, with who entered each one. These are the
           shop's business records.
+        </li>
+        <li>
+          <!-- PF-26: WORK_* and INVITE_RECEIVED in shared/src/notification-policy.ts -->
+          Work notifications on your phone: an invitation to join a shop, bookings given to you,
+          the day's list, the evening summary, refunds at the shop and changes to your role. You
+          can turn them off in your phone's settings.
         </li>
       </ul>
 
@@ -265,7 +272,9 @@
           <!-- PF-30 (v1.1) -->
           <strong>Google (Firebase Authentication)</strong> sends your sign-in code by SMS and
           checks it. To do this Google receives your mobile number and keeps a sign-in record
-          for it in our Firebase project.
+          for it in our Firebase project. When you sign in, Google (Firebase App Check, using
+          Play Integrity on Android) may also confirm that the request comes from the real
+          OGSTYLE app on a real phone.
           <!-- PF-30: if sign-in moves to MSG91 after DLT registration, name MSG91 here
                and bump the version in the same change. -->
           <!-- LAWYER: Google may process this outside India; confirm the cross-border
@@ -291,7 +300,8 @@
         <li>Your profile, for as long as your account is open.</li>
         <li>
           Bookings and payment records, for as long as Indian tax and accounting law requires us
-          to keep them, even after you close your account. They are financial records.
+          to keep them, even after you close your account (then without your name or number).
+          They are financial records.
           <!-- CA: how many years for booking/payment/refund records
                (GST / Income-tax). State the period here. -->
         </li>
@@ -315,7 +325,7 @@
                update the page when it does (POLICY-FACTS). -->
           Server logs, for 7 days.
         </li>
-        <li>Sign-in codes expire within minutes.</li>
+        <li>Sign-in codes: we never receive them. Google checks the code on your phone.</li>
         <li>
           Notification tokens stop being used as soon as your device or the delivery service tells
           us they are no longer valid.
@@ -331,8 +341,9 @@
       </p>
       <p>
         <!-- PF-25 -->
-        After 30 days your name, email, photo and preferences are erased and the account is
-        closed. You will no longer be able to sign in with it.
+        After 30 days your name, mobile number, email, photo and preferences are erased and the
+        account is closed. Your number is then free: signing in with it again starts a new, empty
+        account.
       </p>
       <p>
         <!-- PF-25 -->
@@ -345,14 +356,12 @@
       <p>
         <!-- PF-25 (v1.1) -->
         When your account is deleted we also delete the sign-in record Google keeps for your
-        number in our Firebase project.
-        <!-- Done by hand in the Firebase console until the purge does it
-             (POLICY-FACTS "Ongoing obligations"). -->
+        number in our Firebase project. This happens automatically, before your number is freed.
       </p>
       <p>
         <!-- PF-25 -->
-        Your past bookings and payment records are kept as financial records for the period in
-        section 4, then deleted. Bookings you have already paid for and not cancelled stay with
+        Your past bookings and payment records are kept as financial records, without your name
+        or number, for the period in section 4, then deleted. Bookings you have already paid for and not cancelled stay with
         the shop. Cancel them first if you don't want to go. If you own, manage or work at a shop
         on OGSTYLE, hand that over (or contact us) before deleting your account.
       </p>
@@ -390,8 +399,8 @@
 
       <h2 id="security">7. Security</h2>
       <p>
-        Data is sent over encrypted connections. Sign-in codes are stored only in hashed form, and
-        sessions can be revoked. Access to shop data is checked on every request. No system is
+        Data is sent over encrypted connections. We never see your sign-in code (Google checks it
+        on your phone), and sessions can be revoked. Access to shop data is checked on every request. No system is
         perfectly secure. If a breach affects your data, we will tell you and the authorities as
         the law requires.
       </p>
