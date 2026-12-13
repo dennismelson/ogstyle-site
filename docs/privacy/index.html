@@ -35,7 +35,11 @@
            + profile photos (PF-20) + in-app deletion (PF-25) + walk-ins and counter
            payments (PF-31, Phase 16) + staff pay, expenses and cash counts in Day close
            (PF-28) + shop photos (PF-28, Phase 17). Publish with the app build that ships them; set the
-           effective date that day, not before. -->
+           effective date that day, not before.
+           CUT 2026-12-13 for batch 1 (branch policy/privacy-v1.1-cut, from 508443d): the booking
+           note (d7a54e6) and booking-for-others (a2d6702) paragraphs are left out and go into
+           v1.2 with batch 2. Sign-in sentences describe the launch set-up (Firebase); the dev
+           server's test codes are a testers-only exception (trim-time DECISIONS 2026-12-13). -->
       <p class="meta">Version 1.1 · Effective <span class="fill">[EFFECTIVE DATE]</span></p>
 
       <p>
@@ -103,7 +107,8 @@
           <strong>Optional:</strong> your email address, a profile photo, and whether you usually
           book men's or women's services (used to show you relevant services first). You can leave
           these blank or remove them in your profile. A photo is shown only to you in the app; it
-          is resized on your phone before it is uploaded.
+          is resized on your phone before it is uploaded. Changing or removing your photo deletes
+          the old one from our storage.
         </li>
         <li>
           <!-- PF-20 -->
@@ -194,9 +199,9 @@
         </li>
         <li>
           <!-- PF-26: WORK_* and INVITE_RECEIVED in shared/src/notification-policy.ts -->
-          Work notifications on your phone: an invitation to join a shop, bookings given to you,
-          the day's list, the evening summary, refunds at the shop and changes to your role. You
-          can turn them off in your phone's settings.
+          Work notifications on your phone: an invitation to join a shop, bookings given to you
+          and their cancellations, the day's list, the evening summary, refunds at the shop and
+          changes to your role. You can turn them off in your phone's settings.
         </li>
       </ul>
 
@@ -335,8 +340,10 @@
       <h2 id="delete">5. Deleting your account</h2>
       <p>
         <!-- PF-25 -->
-        In the app: <strong>Profile → Delete account</strong>. You are signed out on every
-        device straight away. If you change your mind, sign in again within <strong>30 days</strong>
+        In the app: <strong>Profile → Delete account</strong>. When you confirm, we end your
+        sign-in on every phone and stop sending notifications to them. This phone signs out
+        straight away; another phone with the app open can keep working for up to 15 minutes
+        before it signs out. If you change your mind, sign in again within <strong>30 days</strong>
         and your account stays as it was.
       </p>
       <p>

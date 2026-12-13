@@ -45,7 +45,12 @@
         <li>Read what happens, choose a reason if you like, and type <strong>DELETE</strong> to confirm.</li>
       </ol>
       <p>
-        You are signed out on every device straight away. Changed your mind? Sign in again within
+        <!-- PF-25: sessions and push tokens are revoked in one transaction
+             (requestAccountDeletion); an access token already issued lasts up to
+             ACCESS_TOKEN_TTL_SECONDS (900 s). -->
+        When you confirm, we end your sign-in on every phone and stop sending notifications to
+        them. This phone signs out straight away; another phone with the app open can keep working
+        for up to 15 minutes before it signs out. Changed your mind? Sign in again within
         <strong>30 days</strong> and your account stays.
       </p>
 
@@ -58,9 +63,8 @@
 
       <h2>What is deleted</h2>
       <p>After 30 days: your name, mobile number, email address, profile photo and booking
-        preference, your sign-in sessions, your device's notification token, and the sign-in
-        record Google keeps for your number. The account is closed. Your number is then free:
-        signing in with it again starts a new, empty account.</p>
+        preference, and the sign-in record Google keeps for your number. The account is closed.
+        Your number is then free: signing in with it again starts a new, empty account.</p>
 
       <h2>What is kept, and for how long</h2>
       <p>Your past bookings and payment records are kept as financial records, without your name
