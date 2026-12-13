@@ -47,11 +47,12 @@
       <p>
         <!-- PF-25: sessions and push tokens are revoked in one transaction
              (requestAccountDeletion); an access token already issued lasts up to
-             ACCESS_TOKEN_TTL_SECONDS (900 s). -->
+             ACCESS_TOKEN_TTL_SECONDS (900 s). The done screen's OK signs this phone out at
+             once, but back leaves without it, so only the 15 minutes is promised. -->
         When you confirm, we end your sign-in on every phone and stop sending notifications to
-        them. This phone signs out straight away; another phone with the app open can keep working
-        for up to 15 minutes before it signs out. Changed your mind? Sign in again within
-        <strong>30 days</strong> and your account stays.
+        them. A phone that still has the app open can keep working for up to 15 minutes before it
+        signs out. Changed your mind? Sign in again within <strong>30 days</strong> and your
+        account stays.
       </p>
 
       <h2>Without the app</h2>
