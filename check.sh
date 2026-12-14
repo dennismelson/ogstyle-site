@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Pre-publish gate. Exits non-zero while any placeholder is still visible, or
-# while any LAWYER note is in docs/: this repo and the pages are public, so
-# questions for the lawyer are kept privately (trim-time docs/LAWYER-NOTES.md).
-# CA comments are listed, not failed: they are questions, not blanks.
+# while any LAWYER or CA note is in docs/: this repo and the pages are public,
+# so questions for the lawyer and the accountant are kept privately
+# (trim-time docs/LAWYER-NOTES.md and docs/CA-NOTES.md).
 set -u
 cd "$(dirname "$0")/docs"
 fail=0
@@ -12,11 +12,14 @@ echo
 echo "== LAWYER notes in the public pages (must be zero; kept in trim-time docs/LAWYER-NOTES.md) =="
 if grep -rnI 'LAWYER' . ; then fail=1; else echo "none"; fi
 echo
+echo "== CA notes in the public pages (must be zero; kept in trim-time docs/CA-NOTES.md) =="
+if grep -rnI 'CA:' . ; then fail=1; else echo "none"; fi
+echo
 echo "== FILL-IN comments =="
 grep -rn --include=*.html 'FILL-IN' . || echo "none"
 echo
-echo "== Open CA / CHECK / PENDING-DECISION notes =="
-grep -rn --include=*.html -E 'CA:|CHECK:|PENDING-DECISION' . | sed 's/^\(.\{160\}\).*/\1…/' || echo "none"
+echo "== Open CHECK / PENDING-DECISION notes =="
+grep -rn --include=*.html -E 'CHECK:|PENDING-DECISION' . | sed 's/^\(.\{160\}\).*/\1…/' || echo "none"
 echo
 echo "== Internal links resolve =="
 broken=0
