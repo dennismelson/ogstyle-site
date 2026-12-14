@@ -20,7 +20,6 @@
       must match what the account was activated with. The Consumer Protection
       (E-Commerce) Rules, 2020 ask an e-commerce entity to show its legal name,
       address, customer-care contact and a Grievance Officer.
-      LAWYER: confirm these rules apply and nothing else must be shown.
     -->
     <header class="site-header">
       <div class="wrap">
@@ -46,9 +45,9 @@
       </ol>
       <p>
         <!-- PF-25: sessions and push tokens are revoked in one transaction
-             (requestAccountDeletion); an access token already issued lasts up to
-             ACCESS_TOKEN_TTL_SECONDS (900 s). The done screen's OK signs this phone out at
-             once, but back leaves without it, so only the 15 minutes is promised. -->
+             (requestAccountDeletion), and the server refuses the account from its next
+             request. "Up to 15 minutes" is kept on purpose (owner, 2026-12-13): it holds
+             even without that check, while ACCESS_TOKEN_TTL_SECONDS is at most 900. -->
         When you confirm, we end your sign-in on every phone and stop sending notifications to
         them. A phone that still has the app open can keep working for up to 15 minutes before it
         signs out. Changed your mind? Sign in again within <strong>30 days</strong> and your
@@ -64,7 +63,8 @@
 
       <h2>What is deleted</h2>
       <p>After 30 days: your name, mobile number, email address, profile photo and booking
-        preference, and the sign-in record Google keeps for your number. The account is closed.
+        preference, your sign-in sessions and notification tokens, and the sign-in record Google
+        keeps for your number. The account is closed.
         Your number is then free: signing in with it again starts a new, empty account.</p>
 
       <h2>What is kept, and for how long</h2>

@@ -40,8 +40,11 @@ back; they must never promise what the system does not do.
 
 - Every `class="fill"` placeholder replaced (effective date, phone, hours,
   providers, retention periods). Effective date = the day the site goes live.
-- `LAWYER:` / `CA:` comments reviewed — they mark wording a professional
-  should confirm; they are not blockers by themselves.
+- `CA:` comments reviewed — they mark wording an accountant should confirm;
+  they are not blockers by themselves.
+- No LAWYER notes in the pages. This repo and the pages are public, so
+  questions for the lawyer are kept privately, in trim-time's
+  `docs/LAWYER-NOTES.md`. `check.sh` fails if one appears under `docs/`.
 - Order agreed 2026-11-09: logging fix → app rename to OGSTYLE → this site
   goes live → Razorpay activation review. Do not publish before the rename
   ships: the reviewer compares site, app and KYC names.

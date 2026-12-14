@@ -1,17 +1,22 @@
 #!/usr/bin/env bash
-# Pre-publish gate. Exits non-zero while any placeholder is still visible.
-# LAWYER / CA comments are listed, not failed: they are questions, not blanks.
+# Pre-publish gate. Exits non-zero while any placeholder is still visible, or
+# while any LAWYER note is in docs/: this repo and the pages are public, so
+# questions for the lawyer are kept privately (trim-time docs/LAWYER-NOTES.md).
+# CA comments are listed, not failed: they are questions, not blanks.
 set -u
 cd "$(dirname "$0")/docs"
 fail=0
 echo "== Visible placeholders (must be zero to publish) =="
 if grep -rn --include=*.html 'class="fill"' . ; then fail=1; else echo "none"; fi
 echo
+echo "== LAWYER notes in the public pages (must be zero; kept in trim-time docs/LAWYER-NOTES.md) =="
+if grep -rnI 'LAWYER' . ; then fail=1; else echo "none"; fi
+echo
 echo "== FILL-IN comments =="
 grep -rn --include=*.html 'FILL-IN' . || echo "none"
 echo
-echo "== Open LAWYER / CA / CHECK / PENDING-DECISION notes =="
-grep -rn --include=*.html -E 'LAWYER|CA:|CHECK:|PENDING-DECISION' . | sed 's/^\(.\{160\}\).*/\1…/' || echo "none"
+echo "== Open CA / CHECK / PENDING-DECISION notes =="
+grep -rn --include=*.html -E 'CA:|CHECK:|PENDING-DECISION' . | sed 's/^\(.\{160\}\).*/\1…/' || echo "none"
 echo
 echo "== Internal links resolve =="
 broken=0
