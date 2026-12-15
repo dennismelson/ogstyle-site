@@ -17,10 +17,15 @@ seed fixtures.
   `seed-data/catalogue.ts` has the naming rule). Shops show their area only,
   with no street address.
 - Every shop uses the new-shop defaults: a 10% advance (₹680 → ₹68 online,
-  ₹150 → ₹15) with a ₹10 minimum.
-- `07-review.webp`: the coupon field's placeholder text ("e.g. FLAT100", app
-  copy that names a seed coupon code) was blanked in the image. The field
-  itself is unchanged.
+  ₹150 → ₹15) with a ₹10 minimum. This applies to the screens captured on
+  2026-11-22; `06-choose-time.webp` and `07-review.webp` were re-shot later
+  (below).
+- `06-choose-time.webp` and `07-review.webp` were re-shot 2026-12-15, the same
+  way and with the same demo data, after the booking fee replaced the advance
+  (app 0.20.0). They show the booking fee for a ₹680 booking (₹20 online, the
+  full ₹680 at the shop) for a customer who has booked before. `07-review.webp`
+  is scrolled down so the "Pay now" and "Pay at the shop" lines show; its coupon
+  field no longer has a placeholder naming a code, so nothing was blanked.
 
 The shop photos inside the screenshots are free stock photos, listed below.
 They are placeholders until real shop photos replace them.
