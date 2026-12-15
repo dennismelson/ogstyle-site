@@ -6,7 +6,7 @@
     <title>Refund &amp; Cancellation Policy — OGSTYLE</title>
     <meta
       name="description"
-      content="When OGSTYLE refunds your booking advance, when it does not, and how long a refund takes."
+      content="When OGSTYLE refunds your booking fee, when it does not, and how long a refund takes."
     />
     <link rel="stylesheet" href="../style.css" />
     <link rel="icon" href="../favicon.ico" sizes="any" />
@@ -16,10 +16,8 @@
   </head>
   <body>
     <!--
-      Every factual sentence here is tagged PF-n: the matching entry in
-      trim-time/docs/POLICY-FACTS.md names the code that makes it true.
-      If the code changes, this page changes in the same week — this is the
-      page a customer quotes back.
+      This page states what the app actually does. If the app's rules change,
+      this page changes with them: it is the page a customer quotes back.
     -->
     <header class="site-header">
       <div class="wrap">
@@ -29,28 +27,35 @@
 
     <main class="wrap">
       <h1>Refund &amp; Cancellation Policy</h1>
-      <p class="meta">
-        <!-- v1.2: the rest can also be paid by card at the shop (the Phase 16 counter records
-             cash, UPI or card). Publish with privacy v1.1 and set the effective date that day.
-             v1.1 was effective 21 November 2026 (the platform-wide cancellation window,
-             trim-time ceb98fb); v1.0 was effective 10 November 2026. -->
-        Version 1.2 · Effective 14 December 2026
+      <p class="meta">Version 1.3 · Effective <span class="fill">[EFFECTIVE DATE]</span></p>
+
+      <p>
+        This version applies to bookings made on or after its effective date. Bookings made
+        before then keep the terms they were made under (version 1.2): see
+        <a href="#earlier">section 9</a>.
       </p>
 
       <div class="summary">
         <p><strong>In short</strong></p>
         <ul>
           <li>
-            Cancel <strong>before your booking's cancellation deadline</strong> and you get your
-            whole advance back.
+            When you book, you pay OGSTYLE a small <strong>booking fee</strong> online. You pay the
+            shop its <strong>full price</strong> at the chair.
           </li>
           <li>
-            After the deadline you can't cancel, and the advance is <strong>not refunded</strong>,
-            whether or not you come.
+            Cancel <strong>before your booking's free-cancellation deadline</strong> and the booking
+            fee is refunded in full.
           </li>
           <li>
-            If the <strong>shop or barber cancels</strong>, you get your whole advance back, whenever
-            they cancel.
+            After the deadline you can still cancel until the appointment starts, but the booking
+            fee is <strong>not refunded</strong>.
+          </li>
+          <li>
+            If the shop marks you as a <strong>no-show</strong>, the fee is not refunded. You can
+            dispute it in the app within <strong>24 hours</strong>.
+          </li>
+          <li>
+            If the <strong>shop or barber cancels</strong>, the booking fee is refunded in full.
           </li>
           <li>
             We start a refund within <strong>3 working days</strong>. Your bank usually credits it
@@ -62,160 +67,221 @@
       <nav class="toc" aria-label="On this page">
         <ol>
           <li><a href="#payment">What you pay, and to whom</a></li>
-          <li><a href="#deadline">Your cancellation deadline</a></li>
-          <li><a href="#when">When the advance is refunded</a></li>
+          <li><a href="#deadline">Your free-cancellation deadline</a></li>
+          <li><a href="#when">When the booking fee is refunded</a></li>
+          <li><a href="#noshow">No-shows and disputes</a></li>
           <li><a href="#reschedule">Changing your booking</a></li>
-          <li><a href="#coupons">Coupons</a></li>
+          <li><a href="#coupons">Coupons and the first-booking fee</a></li>
           <li><a href="#how">How and when refunds are paid</a></li>
           <li><a href="#service">The service itself</a></li>
+          <li><a href="#earlier">Bookings made before this version</a></li>
           <li><a href="#help">Questions and complaints</a></li>
         </ol>
       </nav>
 
       <h2 id="payment">1. What you pay, and to whom</h2>
       <p>
-        <!-- PF-1 -->
-        When you book through the OGSTYLE app, you pay a <strong>booking advance</strong> online.
-        The advance is OGSTYLE's booking fee. Each shop's advance is a percentage of the booking
-        total, with a minimum and a maximum. You see the exact amount before you pay.
+        When you book through the OGSTYLE app, you pay OGSTYLE a <strong>booking fee</strong>
+        online. It is OGSTYLE's charge for the booking. It is paid on top of the shop's price: it
+        is not part of that price and not an advance on it.
       </p>
       <p>
-        <!-- PF-2 -->
-        You pay the <strong>rest of the price directly to the shop</strong> when you visit, in cash,
-        UPI or card. OGSTYLE does not collect that money, so this policy covers only the advance. Any
+        The fee depends on the value of the services you book. The exact fee, and any tax on it,
+        is shown on the booking screen before you pay. The current amounts, and the lower fee for
+        your first booking, are in our <a href="../terms/#fee">Terms of Service</a>.
+      </p>
+      <p>
+        You pay the shop its <strong>full price</strong> when you visit, in cash, UPI or card.
+        OGSTYLE does not collect that money, so this policy covers only the booking fee. Any
         refund of money you paid at the shop is between you and the shop.
       </p>
       <p>
-        <!-- PF-3 -->
-        Some shops may not ask for an advance. Nothing is paid online for those bookings, so there
-        is nothing for OGSTYLE to refund.
+        A family booking (several people booked together) pays <strong>one</strong> booking fee,
+        worked out on the value of everyone's services together.
       </p>
       <p>
-        <!-- PF-13 -->
+        If the booking fee shown is ₹0 (for example, when a coupon covers it), nothing is paid
+        online, so there is nothing for OGSTYLE to refund.
+      </p>
+      <p>
         Payments are processed by Razorpay. OGSTYLE never sees your card, UPI or bank details.
       </p>
 
-      <h2 id="deadline">2. Your cancellation deadline</h2>
+      <h2 id="deadline">2. Your free-cancellation deadline</h2>
       <p>
-        <!-- PF-4 (v1.1): one platform-wide window, set by OGSTYLE (ADMIN only). -->
         OGSTYLE sets how long before an appointment free cancellation closes. It is the same at
         every shop, and it is currently <strong>2 hours before the appointment starts</strong>.
       </p>
       <p>
         The app shows the deadline as a clock time, for example
-        <em>“Cancel before 4:30 PM for a full refund”</em>. You see it on the booking screen before
-        you pay, and in the booking's details afterwards.
+        <em>“Free cancellation until 4:30 PM”</em>. You see it on the booking screen before you
+        pay, and in the booking's details afterwards.
       </p>
       <p>
-        <!-- PF-4: the window is snapshotted on the booking (NOT NULL since
-             2026-11-09), so this holds for every booking. -->
         <strong>The deadline shown when you book is the one that applies to that booking</strong>,
         even if OGSTYLE later changes the setting.
       </p>
 
-      <h2 id="when">3. When the advance is refunded</h2>
+      <h2 id="when">3. When the booking fee is refunded</h2>
       <table>
         <thead>
           <tr>
             <th scope="col">What happens</th>
-            <th scope="col">Your advance</th>
+            <th scope="col">Your booking fee</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <!-- PF-5 -->
             <td data-label="What happens">You cancel <strong>before</strong> the deadline</td>
-            <td data-label="Your advance">Refunded in full</td>
+            <td data-label="Your booking fee">Refunded in full</td>
           </tr>
           <tr>
-            <!-- PF-6 -->
             <td data-label="What happens">
-              The deadline has passed. The app no longer lets you cancel or change the booking.
+              You cancel <strong>after</strong> the deadline, before the appointment starts. The app
+              warns you before you confirm.
             </td>
-            <td data-label="Your advance"><strong>Not refunded</strong></td>
+            <td data-label="Your booking fee"><strong>Not refunded</strong></td>
           </tr>
           <tr>
-            <!-- PF-7 -->
             <td data-label="What happens">
-              You don't arrive for your appointment. The shop may mark it as a no-show.
+              The appointment's start time has passed. You can no longer cancel in the app; the
+              shop records whether you came.
             </td>
-            <td data-label="Your advance"><strong>Not refunded</strong></td>
+            <td data-label="Your booking fee">See <a href="#noshow">no-shows</a></td>
           </tr>
           <tr>
-            <!-- PF-8 -->
             <td data-label="What happens">
-              The <strong>shop or barber cancels</strong> your booking, at any time
+              The <strong>shop or barber cancels</strong> your booking, at any time before the
+              service starts
             </td>
-            <td data-label="Your advance">Refunded in full</td>
+            <td data-label="Your booking fee">Refunded in full</td>
           </tr>
           <tr>
-            <!-- PF-9 -->
+            <td data-label="What happens">
+              The shop cancels <strong>anyone</strong> in a family booking
+            </td>
+            <td data-label="Your booking fee">
+              The <strong>whole family's</strong> booking fee is refunded in full
+            </td>
+          </tr>
+          <tr>
             <td data-label="What happens">
               Your payment went through, but only after your slot's hold ran out, so the booking
               could not be confirmed
             </td>
-            <td data-label="Your advance">Refunded in full. You don't need to ask.</td>
+            <td data-label="Your booking fee">Refunded in full. You don't need to ask.</td>
           </tr>
           <tr>
-            <!-- PF-9 -->
+            <td data-label="What happens">
+              You took someone off a family booking before paying, and the earlier, larger amount
+              was paid anyway
+            </td>
+            <td data-label="Your booking fee">
+              The difference is refunded. You don't need to ask.
+            </td>
+          </tr>
+          <tr>
             <td data-label="What happens">
               You were charged twice, or money left your account but no booking was confirmed
             </td>
-            <td data-label="Your advance">
+            <td data-label="Your booking fee">
               Refunded in full. Write to us with the details if you haven't heard from us.
             </td>
           </tr>
         </tbody>
       </table>
       <p>
-        <!-- PF-5 -->
-        A full refund is the whole advance you paid. We do not deduct payment-gateway charges.
+        A full refund is the whole booking fee you paid, including any tax on it. We do not deduct
+        payment-gateway charges.
       </p>
       <p>
-        <!-- PF-9 -->
+        A family booking is cancelled for everyone together. The same rules apply to it: before
+        the deadline its fee is refunded in full; after the deadline it is not.
+      </p>
+      <p>
         <strong>About the hold:</strong> when you start paying, your time slot is held for you for 10
         minutes so nobody else can take it. If the payment doesn't complete in that time, the
         hold ends and the slot is freed. Nothing is charged unless your payment completes.
       </p>
       <p>
-        <!-- PF-6 -->
-        <strong>Why the advance isn't refunded after the deadline:</strong> a late cancellation or a
+        <strong>Why the fee isn't refunded after the deadline:</strong> a late cancellation or a
         no-show leaves the barber with an empty chair that someone else could have booked. The
-        advance is what makes a booking a real commitment. That is also why it is kept small.
+        fee is what makes a booking a real commitment. That is also why it is kept small.
       </p>
 
-      <h2 id="reschedule">4. Changing your booking</h2>
+      <h2 id="noshow">4. No-shows and disputes</h2>
       <p>
-        <!-- PF-11 -->
+        If you don't arrive, the shop may mark your booking as a <strong>no-show</strong>. It can
+        do this only from <strong>15 minutes after the appointment's start time</strong>. OGSTYLE
+        may also mark a no-show, and records why.
+      </p>
+      <p>
+        On a no-show the booking fee is <strong>not refunded</strong>. Half of the fee you paid
+        (not counting any tax on it) is passed to the shop for the time it kept for you; OGSTYLE
+        keeps the rest. For a family booking, the shop receives this share only if nobody in the
+        family came.
+      </p>
+      <p>
+        If you paid a booking fee, we tell you in the app when your booking is marked as a
+        no-show. If you think it is wrong
+        (for example, you were there), you can <strong>dispute it in the app within 24 hours</strong>
+        of it being marked, and tell us what happened in a few words. OGSTYLE checks every
+        dispute:
+      </p>
+      <ul>
+        <li>
+          If we agree with you, we <strong>refund your booking fee</strong> and the shop's share
+          is cancelled. You get a notification when the refund is processed.
+        </li>
+        <li>
+          If we don't, the no-show stands, the fee is kept, and we tell you in the app.
+        </li>
+      </ul>
+      <p>
+        An agreed dispute refunds the fee you paid, but a first booking that ended as a no-show
+        still counts as your first booking (see <a href="#coupons">section 6</a>).
+      </p>
+
+      <h2 id="reschedule">5. Changing your booking</h2>
+      <p>
         Before the deadline, you can move your booking to another available time or barber at the
         same shop, at no charge. Your deadline then moves with the new appointment time. After the
-        deadline, the booking can no longer be changed.
+        deadline, the booking can no longer be changed; you can still cancel it as described in
+        section 3.
       </p>
 
-      <h2 id="coupons">5. Coupons</h2>
+      <h2 id="coupons">6. Coupons and the first-booking fee</h2>
       <p>
-        <!-- PF-10 -->
-        If a booking is cancelled, by you before the deadline or by the shop, any coupon you used
-        on it is released. You can use it again while it is still valid. A coupon used on a
-        booking that ends as a no-show counts as used.
+        <strong>OGSTYLE coupons</strong> lower the booking fee, not the shop's price. A shop's own
+        coupons and offers lower the shop's price. Coupons can't be used on a family booking.
+      </p>
+      <p>
+        Your <strong>first booking</strong> on OGSTYLE has a lower booking fee (see our
+        <a href="../terms/#fee">Terms of Service</a>). It doesn't combine with an OGSTYLE coupon:
+        you get whichever gives the lower fee, and if they come to the same amount, the
+        first-booking fee is used and you keep the coupon.
+      </p>
+      <p>
+        If a booking is cancelled before the deadline, or by the shop, any coupon you used on it
+        is released, and the booking no longer counts as your first booking. You can use the
+        coupon again while it is still valid. If you cancel after the deadline, or the booking ends
+        as a no-show, the coupon counts as used and the booking counts as your first booking.
       </p>
 
-      <h2 id="how">6. How and when refunds are paid</h2>
+      <h2 id="how">7. How and when refunds are paid</h2>
       <p>
-        <!-- PF-13 -->
         Refunds go back to the <strong>same payment method</strong> you paid with, through Razorpay.
         We cannot refund to a different account, in cash, or as app credit.
       </p>
       <p>
-        <!-- PF-12 -->
-        We <strong>start your refund within 3 working days</strong> of the cancellation. Once it has
-        started, it usually reaches you in <strong>5–7 working days</strong>, depending on your bank.
-        Your booking in the app shows the refund status.
+        We <strong>start your refund within 3 working days</strong> of the cancellation (or of our
+        decision on a dispute). Once it has started, it usually reaches you in
+        <strong>5–7 working days</strong>, depending on your bank. Your booking in the app shows
+        the refund status.
       </p>
       <p>
-        <!-- PF-12 -->
-        If the refund hasn't reached you within <strong>12 working days</strong> of the cancellation,
-        write to us with your booking code (shown on the booking in the app). We
+        If the refund hasn't reached you within <strong>12 working days</strong> of the
+        cancellation, write to us with your booking code (shown on the booking in the app). We
         will trace it with Razorpay and tell you where it is.
       </p>
       <p>
@@ -224,18 +290,45 @@
         us before your appointment time.
       </p>
 
-      <h2 id="service">7. The service itself</h2>
+      <h2 id="service">8. The service itself</h2>
       <p>
         Haircuts, grooming and beauty services are provided by the shop, not by OGSTYLE. If you are
         unhappy with a service, please raise it with the shop first. Questions about the price you
         paid at the shop are for the shop to settle.
       </p>
       <p>
-        Tell us too. OGSTYLE may, at its discretion, refund your advance where we think that is
-        fair. We don't promise to in every case, and we don't rule it out.
+        Tell us too. OGSTYLE may, at its discretion, refund your booking fee where we think that
+        is fair. We don't promise to in every case, and we don't rule it out.
       </p>
 
-      <h2 id="help">8. Questions and complaints</h2>
+      <h2 id="earlier">9. Bookings made before this version</h2>
+      <p>
+        Bookings made before this version's effective date were paid with a
+        <strong>booking advance</strong> (part of the shop's price, paid online), and they keep
+        version 1.2's terms:
+      </p>
+      <ul>
+        <li>Cancel before the deadline: the whole advance is refunded.</li>
+        <li>
+          After the deadline the booking can't be cancelled or changed, and the advance is not
+          refunded.
+        </li>
+        <li>
+          A no-show: the advance is not refunded. There is no dispute and nothing is passed to the
+          shop. The shop can mark it only from 15 minutes after the start time.
+        </li>
+        <li>If the shop or barber cancels: the whole advance is refunded.</li>
+        <li>
+          A coupon is released if the booking is cancelled before the deadline or by the shop, and
+          counts as used on a no-show.
+        </li>
+        <li>
+          You pay the shop the rest of the price at the visit. Refunds are paid as described in
+          section 7.
+        </li>
+      </ul>
+
+      <h2 id="help">10. Questions and complaints</h2>
       <p>
         Write to <a href="mailto:support@ogstyle.app">support@ogstyle.app</a> or see
         <a href="../contact/">Contact Us</a> for our phone number, address and Grievance Officer. We
