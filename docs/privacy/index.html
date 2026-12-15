@@ -29,7 +29,7 @@
 
     <main class="wrap">
       <h1>Privacy Policy</h1>
-      <p class="meta">Version 1.2 · Effective 15 December 2026</p>
+      <p class="meta">Version 1.3 · Effective <span class="fill">[EFFECTIVE DATE]</span></p>
 
       <p>
         This policy explains what personal data the OGSTYLE app and this website collect, why, who
@@ -102,11 +102,25 @@
           <!-- PF-20 -->
           <strong>Your bookings:</strong> the shop, barber, services, time, price, any coupon,
           any note you write for the shop (optional, up to 200 characters; the barber and the shop
-          see it), cancellations and their reason, and whether the advance was paid or refunded. When you
+          see it), cancellations and their reason, and whether the booking fee (or, for bookings
+          made before the booking fee, the advance) was paid or refunded. If a booking is marked as
+          a no-show, we record when and by whom; if OGSTYLE staff marked it, we also record the
+          reason they gave, which only OGSTYLE sees. When you
           pay the rest at the shop, the shop may record how you paid (cash, UPI or card) and the
           amount, or that the shop gave you the visit free and the reason (for example, a regular
           customer). That money goes to the shop, not to us.
           <!-- PF-31 (counter record) and PF-16 (OGSTYLE never holds the shop's money). -->
+        </li>
+        <li>
+          <strong>A no-show dispute</strong>, if you raise one: the reason you write (up to 500
+          characters) and our decision, with any note our staff write about it. Only OGSTYLE sees
+          your reason; the shop does not. We use it only to decide the dispute.
+        </li>
+        <li>
+          <strong>A code made from your mobile number</strong>, when you make your first booking.
+          It is a keyed hash: it does not show your number, and we use it only to check whether a
+          number has already had the lower first-booking fee, so that fee is given once per
+          number. It is stored with that booking. See sections 4 and 5 for how long we keep it.
         </li>
         <li>
           <!-- PF-23 -->
@@ -118,7 +132,8 @@
           <!-- PF-20, PF-26 -->
           <strong>Your device's notification token</strong>, with the app version and your chosen
           language, so we can send booking notifications. We send only notifications about your own
-          bookings and refunds (confirmations, reminders, cancellations by the shop, refunds). We
+          bookings and refunds (confirmations, reminders, cancellations by the shop, refunds, a
+          booking marked as a no-show, and our decision on a no-show dispute). We
           send no advertising notifications. You can turn notifications off in your phone's
           settings.
         </li>
@@ -204,8 +219,8 @@
         <li>
           <!-- PF-26: WORK_* and INVITE_RECEIVED in shared/src/notification-policy.ts -->
           Work notifications on your phone: an invitation to join a shop, bookings given to you
-          and their cancellations, the day's list, the evening summary, refunds at the shop and
-          changes to your role. You can turn them off in your phone's settings.
+          and their cancellations, the day's list, the evening summary, refunds at the shop, a
+          no-show credit paid to the shop (to owners and managers) and changes to your role. You can turn them off in your phone's settings.
         </li>
       </ul>
 
@@ -317,6 +332,16 @@
           period as bookings. They are the shop's financial records.
         </li>
         <li>
+          No-show records and disputes, for the same period as bookings. They are part of the
+          booking's payment records.
+        </li>
+        <li>
+          The code made from your mobile number for the first-booking fee, for as long as we keep
+          the booking it was used on, even after you close your account. Without it, the same
+          number could be given the lower first-booking fee again. If that booking is cancelled
+          with a full refund, the code is deleted and your next booking gets the lower fee.
+        </li>
+        <li>
           <!-- PF-28 -->
           Shop photos, until the shop removes them.
         </li>
@@ -342,7 +367,9 @@
       <p>
         <!-- PF-25 -->
         After 30 days your name, mobile number, email, photo and preferences, and any notes you
-        wrote for a shop on your bookings, are erased and the account is closed. Your number is then free: signing in with it again starts a new, empty
+        wrote for a shop on your bookings, are erased and the account is closed. If you disputed a
+        no-show, the reason you wrote is erased too; the dispute's outcome stays with the
+        booking's payment records. Your number is then free: signing in with it again starts a new, empty
         account.
       </p>
       <p>
@@ -361,7 +388,18 @@
       <p>
         <!-- PF-25 -->
         Your past bookings and payment records are kept as financial records, without your name
-        or number, for the period in section 4, then deleted. Bookings you have already paid for and not cancelled stay with
+        or number, for the period in section 4, then deleted. Notes our staff wrote about a
+        booking, such as why OGSTYLE marked it as a no-show or our decision on a dispute, are
+        kept with it as business records.
+      </p>
+      <p>
+        We also keep the code made from your mobile number for the first-booking fee (see
+        section 1), without your name or number, for as long as we keep the booking it was used
+        on. It is how we know that number has already had the lower first-booking fee, so
+        signing up again with the same number does not give it again.
+      </p>
+      <p>
+        Bookings you have already paid for and not cancelled stay with
         the shop. Cancel them first if you don't want to go. If you own, manage or work at a shop
         on OGSTYLE, hand that over (or contact us) before deleting your account.
       </p>
