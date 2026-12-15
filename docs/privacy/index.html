@@ -29,7 +29,7 @@
 
     <main class="wrap">
       <h1>Privacy Policy</h1>
-      <p class="meta">Version 1.1 · Effective 14 December 2026</p>
+      <p class="meta">Version 1.2 · Effective 15 December 2026</p>
 
       <p>
         This policy explains what personal data the OGSTYLE app and this website collect, why, who
@@ -101,7 +101,8 @@
         <li>
           <!-- PF-20 -->
           <strong>Your bookings:</strong> the shop, barber, services, time, price, any coupon,
-          cancellations and their reason, and whether the advance was paid or refunded. When you
+          any note you write for the shop (optional, up to 200 characters; the barber and the shop
+          see it), cancellations and their reason, and whether the advance was paid or refunded. When you
           pay the rest at the shop, the shop may record how you paid (cash, UPI or card) and the
           amount, or that the shop gave you the visit free and the reason (for example, a regular
           customer). That money goes to the shop, not to us.
@@ -130,6 +131,24 @@
           <strong>Sign-in sessions</strong>, which keep you signed in on your device.
         </li>
       </ul>
+
+      <h3>If you book for other people (a family booking)</h3>
+      <!-- PF-32: BookingGroup.broughtBy*, Booking.personName / personKind (trim-time G1/G2) -->
+      <p>
+        You can book for up to five people at once, for example yourself and your children. For
+        each person we ask whether they are an adult or a child and, optionally, a first name.
+        For a child we ask for a first name only, and you can leave it out. We never ask for a
+        child's age, date of birth, photo or phone number. Book only for people you look after or
+        who have agreed.
+      </p>
+      <p>
+        If you are not coming yourself, we ask for the name and phone number of the adult who will
+        bring them, so the shop can contact them about the visit. Please ask that adult before you
+        give us their number. The shop that you book with sees these names and that number; we do
+        not contact the adult and send them nothing. We delete that adult's phone number 30 days
+        after the visit and keep their name with the booking. If you delete your account, these
+        names and that number are deleted too.
+      </p>
 
       <h3>If a shop serves you without an app booking (a walk-in)</h3>
       <!-- PF-31: Booking.source = WALK_IN, walkInName / walkInPhone, collected*. -->
@@ -201,8 +220,8 @@
         <li>
           <!-- PF-27 -->
           <strong>Crash reports:</strong> if the app or our server hits an error, a report of the
-          error is sent to Sentry. We remove phone numbers, codes, tokens and locations from these
-          reports before they are sent.
+          error is sent to Sentry. We remove phone numbers, codes, tokens, locations and booking notes
+          from these reports before they are sent.
         </li>
       </ul>
       <p>
@@ -230,8 +249,8 @@
         <li>
           <!-- PF-22 -->
           <strong>The shop you book with</strong> sees your name, the last four digits of your
-          phone number and your booking, so they can serve you and recognise you when you arrive.
-          They do not see your full number.
+          phone number and your booking, including any note you wrote for them, so they can serve
+          you and recognise you when you arrive. They do not see your full number.
         </li>
         <li>
           <!-- PF-31 -->
@@ -322,8 +341,8 @@
       </p>
       <p>
         <!-- PF-25 -->
-        After 30 days your name, mobile number, email, photo and preferences are erased and the
-        account is closed. Your number is then free: signing in with it again starts a new, empty
+        After 30 days your name, mobile number, email, photo and preferences, and any notes you
+        wrote for a shop on your bookings, are erased and the account is closed. Your number is then free: signing in with it again starts a new, empty
         account.
       </p>
       <p>
