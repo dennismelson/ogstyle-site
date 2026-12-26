@@ -54,3 +54,6 @@ Lucide (https://lucide.dev), ISC License. Inline in `index.html`.
 
 `og.png` and `apple-touch-icon.png` were made for this site from the fonts and
 the Home screenshot above.
+
+`logo-3d.webp` is a still of the site's own 3D mark (`mark.js`), used in the
+header and footer.

@@ -12,24 +12,57 @@
   var smooth = function (t) { return t * t * (3 - 2 * t); };
   var mix = function (a, b, t) { return a + (b - a) * t; };
 
-  // ---- Menu ----
-  var toggle = $('.nav__toggle'), menu = $('#nav-menu'), nav = $('.nav');
-  var setOpen = function (open) {
-    toggle.setAttribute('aria-expanded', String(open));
-    menu.classList.toggle('is-open', open);
-    solid();
+  // ---- Menu: the capsule glides to the section you are in ----
+  var tabs = $('.tabs'), lamp = $('.tabs__lamp'), links = $$('.tab', tabs), lit;
+  var places = ['how', 'customers', 'owners', 'screens', 'faq', 'get'].map(function (id) { return document.getElementById(id); });
+  var dayBox = $('[data-look]');
+  var place = function () {
+    var d = dayBox.getBoundingClientRect();
+    root.classList.toggle('on-day', dayBox.classList.contains('is-day') && d.top < window.innerHeight * 0.9 && d.bottom > window.innerHeight * 0.9);
+    var id = 'top', y = window.innerHeight * 0.45;
+    places.forEach(function (el) { if (el.getBoundingClientRect().top < y) id = el.id; });
+    // On a phone "How it works" has no tab of its own: it belongs to Home.
+    var is = function (want) { return links.filter(function (a) { return a.hash === '#' + want && a.offsetWidth; })[0]; };
+    var a = is(id) || (id === 'how' ? is('top') : undefined);
+    if (a === lit) return;
+    lit = a;
+    links.forEach(function (l) {
+      l.classList.toggle('is-on', l === a);
+      if (l === a) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+    });
+    aim();
   };
-  var solid = function () {
-    nav.classList.toggle('is-solid', window.scrollY > $('.hero').offsetHeight - 80 || menu.classList.contains('is-open'));
+  var aim = function () {
+    lamp.style.opacity = lit ? 1 : 0;
+    if (!lit) return;
+    var first = !lamp.style.width;
+    lamp.style.width = lit.offsetWidth + 'px';
+    lamp.style.transform = 'translate3d(' + lit.offsetLeft + 'px,0,0)';
+    if (first) requestAnimationFrame(function () { lamp.classList.add('is-set'); });
   };
-  toggle.addEventListener('click', function () { setOpen(toggle.getAttribute('aria-expanded') !== 'true'); });
-  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); }
+  var placeTick = 0;
+  window.addEventListener('scroll', function () {
+    if (!placeTick) placeTick = requestAnimationFrame(function () { placeTick = 0; place(); });
+  }, { passive: true });
+  window.addEventListener('resize', function () { lit = null; place(); });
+  window.addEventListener('load', aim);
+  place();
+
+  // ---- Questions: one topic at a time, one answer open at a time ----
+  var picks = $$('[data-faq]'), groups = $$('.faq__group');
+  var pick = function (key) {
+    picks.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.faq === key)); });
+    groups.forEach(function (g) { g.hidden = g.id !== 'faq-' + key; });
+  };
+  picks.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.faq); }); });
+  groups.forEach(function (g) {
+    var all = $$('.qa', g);
+    all[0].open = true;
+    all.forEach(function (d) {
+      d.addEventListener('toggle', function () { if (d.open) all.forEach(function (o) { if (o !== d) o.open = false; }); });
+    });
   });
-  wide.addEventListener('change', function () { setOpen(false); });
-  window.addEventListener('scroll', solid, { passive: true });
-  solid();
+  pick('pay');
 
   // ---- Gallery: a scroll strip that turns like a rack ----
   var track = $('#screens-track'), shots = $$('.shot', track), dirs = $$('.round');
@@ -90,6 +123,7 @@
   if (!mark) { gl.style.display = 'none'; hero.classList.add('no-gl'); $('.hero__still').style.display = 'block'; }
   var story = $('[data-story]'), storyP = $('.phone3d', story), steps = $$('.step', story), pics = $$('.phone3d__front img', story), halo = $('.halo');
   var look = $('[data-look]'), lookP = $('.phone3d', look), lookBtns = $$('[data-look-set]');
+  var word = $('[data-word]');
   var fan = $('[data-fan]'), tiles = $$('[data-lift]');
   var cta = $('.cta'), ctaGl = $('.cta__gl'), ctaMark = null, ctaTried = false;
 
@@ -123,7 +157,7 @@
     var w = window.innerWidth, h = window.innerHeight, big = wide.matches;
     var fly = smooth(span(p, 0.06, 0.68)), intro = 1 - Math.pow(1 - clamp(t / 1.8, 0, 1), 3);
     var focal = Math.max(w * 0.8, h) * 1.25;
-    var markPx = big ? Math.min(w * 0.46, h * 0.9) : Math.min(w * 0.82, h * 0.38);
+    var markPx = big ? Math.min(w * 0.46, h * 0.9) : h < 700 ? Math.min(w * 0.6, h * 0.27) : Math.min(w * 0.82, h * 0.38);
     var d0 = (focal * MARK_W) / markPx;
     var dist = mix(d0, -0.9, Math.pow(fly, 0.8));
     dist += (1 - intro) * d0 * 0.7;
@@ -133,7 +167,7 @@
       if (dist >= -0.7) mark.draw({
         time: t,
         x: mix(big ? w * 0.745 : w * 0.5, w / 2, aim),
-        y: mix(big ? h * 0.46 : h * 0.265, big ? h * 0.5 : h * 0.62, aim),
+        y: mix(big ? h * 0.46 : h < 700 ? h * 0.225 : h * 0.265, big ? h * 0.5 : h * 0.62, aim),
         focal: focal,
         cam: [mix(-0.17, RING[0], aim), mix(0.42, RING[1], aim), dist],
         turn: [
@@ -187,6 +221,7 @@
     if (d !== day) {
       day = d;
       look.classList.toggle('is-day', !!d);
+      place();
       lookBtns.forEach(function (b, i) { b.classList.toggle('is-on', i === d); b.setAttribute('aria-pressed', String(i === d)); });
     }
   };
@@ -225,6 +260,11 @@
       var r = el.getBoundingClientRect(), v = window.innerHeight;
       el.style.setProperty('--lift', smooth(glide('t' + i, span(v - r.top, v * 0.10, v * 0.62), dt)).toFixed(3));
     });
+    if (near(word.parentNode)) {
+      var up = smooth(glide('word', span(window.innerHeight - word.getBoundingClientRect().top, 0, word.offsetHeight), dt));
+      word.children[0].style.transform = 'translate3d(0,' + ((1 - up) * 60).toFixed(2) + '%,0)';
+      word.children[1].style.transform = 'translate3d(0,' + ((1 - up) * 90).toFixed(2) + '%,0)';
+    }
     if (near(ctaGl, 0.3)) {
       if (!ctaTried) { ctaTried = true; ctaMark = window.OGMark ? window.OGMark(ctaGl) : null; if (!ctaMark) ctaGl.style.display = 'none'; }
       if (ctaMark && near(ctaGl)) {
