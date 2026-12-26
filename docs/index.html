@@ -9,7 +9,7 @@
       content="Book barbershops and salons in Nagercoil and Kanyakumari, for men and women. See live slots, pick your stylist, pay a small booking fee online and the shop's price at the chair."
     />
     <link rel="canonical" href="https://ogstyle.app/" />
-    <meta name="theme-color" content="#0B0E10" />
+    <meta name="theme-color" content="#07090A" />
     <meta name="color-scheme" content="dark" />
 
     <meta property="og:type" content="website" />
@@ -41,6 +41,7 @@
     <link rel="preload" href="fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="landing.css" />
     <script>document.documentElement.classList.add('js');</script>
+    <script src="mark.js" defer></script>
     <script src="landing.js" defer></script>
   </head>
   <body>
@@ -95,254 +96,206 @@
     </header>
 
     <main id="main">
-      <!-- HERO -->
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="aurora" aria-hidden="true">
-          <span class="aurora__a"></span>
-          <span class="aurora__b"></span>
-          <span class="aurora__c"></span>
-        </div>
-        <div class="hero__inner container">
-          <div class="hero__copy">
-            <p class="eyebrow hero__line" style="--d: 0">
-              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-              Nagercoil &amp; Kanyakumari
-            </p>
+      <!-- HERO: the mark in solid metal (mark.js). Scrolling flies through the O and the app comes out of it. -->
+      <section class="hero" aria-labelledby="hero-title" data-hero>
+        <div class="hero__pin">
+          <div class="hero__phone">
+            <figure class="phone3d "><div class="phone3d__front"><img src="assets/screens/02-home.webp" width="540" height="1200" alt="The OGSTYLE home screen: a greeting and the barbershops and salons nearest you." /><span class="phone3d__shine" aria-hidden="true"></span></div><div class="phone3d__back" aria-hidden="true"><img src="assets/logo-mark.svg" width="96" height="96" alt="" loading="lazy" /></div></figure>
+          </div>
+          <img class="hero__still" src="assets/mark-still.webp" width="1100" height="900" alt="" fetchpriority="high" />
+          <canvas class="hero__gl" aria-hidden="true"></canvas>
+          <div class="hero__copy container">
+            <p class="hero__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Nagercoil &amp; Kanyakumari</p>
             <h1 class="hero__title" id="hero-title">
-              <span class="hero__line" style="--d: 1">Skip the wait.</span>
-              <span class="hero__line grad" style="--d: 2">Book the chair.</span>
+              <span>Skip the wait.</span>
+              <span class="gold">Book the chair.</span>
             </h1>
-            <p class="lede hero__line" style="--d: 3">
+            <p class="lede">
               Barbershops and salons for men and women. See the slots that are really free, pick
               your stylist, pay a small booking fee online and the shop's price at the chair.
             </p>
             <!-- Tamil line approved by the owner 2026-11-22. Meaning: "Your time, your style." -->
-            <p class="tamil hero__line" lang="ta" style="--d: 4">உங்கள் நேரம், உங்கள் ஸ்டைல்.</p>
-            <div class="hero__ctas hero__line" style="--d: 5">
+            <p class="tamil" lang="ta">உங்கள் நேரம், உங்கள் ஸ்டைல்.</p>
+            <div class="hero__ctas">
               <!-- FILL-IN: replace href with the Play Store listing URL once it exists,
                    and change "Coming soon to" to "Get it on". -->
               <a class="store" href="#get">
                 <svg class="store__logo" aria-hidden="true"><use href="#i-play"/></svg>
-                <span class="store__text">
-                  <small>Coming soon to</small>
-                  <strong>Google Play</strong>
-                </span>
+                <span class="store__text"><small>Coming soon to</small><strong>Google Play</strong></span>
               </a>
               <a class="btn btn--ghost" href="#owners">For shop owners</a>
             </div>
           </div>
-          <div class="hero__visual">
-            <div class="phone-glow" aria-hidden="true"></div>
-            <!-- The phone as a salon vanity mirror: bulbs up, across, down; they switch on in a run. -->
-            <figure class="phone" data-parallax>
-              <span class="vanity" aria-hidden="true"><i style="--i:0;left:0%;top:88%"></i><i style="--i:1;left:0%;top:70%"></i><i style="--i:2;left:0%;top:52%"></i><i style="--i:3;left:0%;top:34%"></i><i style="--i:4;left:0%;top:16%"></i><i style="--i:5;left:20%;top:0%"></i><i style="--i:6;left:40%;top:0%"></i><i style="--i:7;left:60%;top:0%"></i><i style="--i:8;left:80%;top:0%"></i><i style="--i:9;left:100%;top:16%"></i><i style="--i:10;left:100%;top:34%"></i><i style="--i:11;left:100%;top:52%"></i><i style="--i:12;left:100%;top:70%"></i><i style="--i:13;left:100%;top:88%"></i></span>
-              <img
-                src="assets/screens/02-home.webp"
-                width="540"
-                height="1200"
-                alt="The OGSTYLE home screen: a greeting, a search box and the barbershops and salons nearest you."
-                fetchpriority="high"
-              />
-            </figure>
-            <!-- Fragments of the booking flow, floating at depth (same as the app's welcome). Decorative. -->
-            <div class="fcard fcard--shop" aria-hidden="true">
-              <span class="fcard__icon"><svg class="icon"><use href="#i-scissors"/></svg></span>
-              <span><strong>Your salon</strong><small><i class="dot"></i>Open now</small></span>
-            </div>
-            <div class="fcard fcard--slots" aria-hidden="true">
-              <small>Evening</small>
-              <span class="chips"><b>5:30</b><b class="on">6:00</b><b>6:30</b></span>
-            </div>
-            <div class="fcard fcard--booked" aria-hidden="true">
-              <span class="tick"><svg viewBox="0 0 24 24" class="icon"><path d="M20 6 9 17l-5-5"/></svg></span>Booked · Sat 6:00 PM
-            </div>
+          <div class="hero__arrive container">
+            <h2>The whole salon street, <em>in your hand</em></h2>
+            <p class="lede">Shops near you, open right now, with their prices up front.</p>
+          </div>
+          <span class="hero__cue" aria-hidden="true">Scroll</span>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS: one phone, turning to the next screen as you scroll. -->
+      <section class="story" id="how" aria-labelledby="how-title" data-story>
+        <div class="story__pin container">
+          <div class="story__copy">
+            <h2 id="how-title">Three steps to <em>your seat</em></h2>
+            <ol class="steps">
+              <li class="step is-on">
+                <span class="step__n" aria-hidden="true">1</span>
+                <div><h3>Find a shop</h3><p>Browse barbershops and salons near you.</p></div>
+              </li>
+              <li class="step">
+                <span class="step__n" aria-hidden="true">2</span>
+                <div><h3>Pick service, stylist &amp; time</h3><p>Choose what you want done, who does it, and a slot that is actually free.</p></div>
+              </li>
+              <li class="step">
+                <span class="step__n" aria-hidden="true">3</span>
+                <div><h3>Pay a small booking fee</h3><p>Pay the booking fee online to confirm. Pay the shop's price at the chair, in the ways the shop accepts.</p></div>
+              </li>
+            </ol>
+          </div>
+          <div class="story__stage">
+            <span class="halo" aria-hidden="true"></span>
+            <figure class="phone3d phone3d--story"><div class="phone3d__front"><img src="assets/screens/03-explore.webp" width="540" height="1200" alt="Searching barbershops and salons near you, with prices and opening status." loading="lazy" decoding="async" class="is-on" /><img src="assets/screens/06-choose-time.webp" width="540" height="1200" alt="Choosing a stylist and a free time." loading="lazy" decoding="async" /><img src="assets/screens/07-review.webp" width="540" height="1200" alt="Reviewing the booking: the booking fee paid now and the full price paid at the shop." loading="lazy" decoding="async" /><span class="phone3d__shine" aria-hidden="true"></span></div><div class="phone3d__back" aria-hidden="true"><img src="assets/logo-mark.svg" width="96" height="96" alt="" loading="lazy" /></div></figure>
           </div>
         </div>
       </section>
 
-      <!-- HOW IT WORKS -->
-      <section class="section" id="how" aria-labelledby="how-title">
+      <!-- FOR CUSTOMERS: small scenes built in layers; each one lifts apart as it comes into view. -->
+      <section class="section" id="customers" aria-labelledby="customers-title">
         <div class="container">
-          <header class="section__head reveal">
-            <p class="eyebrow">How it works</p>
-            <h2 id="how-title">Three steps to your seat</h2>
+          <header class="head">
+            <h2 id="customers-title">Your time, <em>respected</em></h2>
+            <p class="lede">Everything you need to walk in and sit straight down.</p>
           </header>
-          <ol class="grid grid--3">
-            <li class="card glass reveal" style="--i: 0">
-              <span class="card__num" aria-hidden="true">01</span>
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
-              <h3>Find a shop</h3>
-              <p>Browse barbershops and salons near you.</p>
-            </li>
-            <li class="card glass reveal" style="--i: 1">
-              <span class="card__num" aria-hidden="true">02</span>
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
-              <h3>Pick service, stylist &amp; time</h3>
-              <p>Choose what you want done, who does it, and a slot that is actually free.</p>
-            </li>
-            <li class="card glass reveal" style="--i: 2">
-              <span class="card__num" aria-hidden="true">03</span>
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-rupee"/></svg></span>
-              <h3>Pay a small booking fee</h3>
-              <p>Pay the booking fee online to confirm. Pay the shop's price at the chair, in the ways the shop accepts.</p>
-            </li>
-          </ol>
+          <div class="bento">
+            <article class="tile tile--wide" data-lift>
+              <div class="tile__copy">
+                <h3>Bring the whole family</h3>
+                <p>Everyone gets their own services and stylist. One time that works for all, one payment.</p>
+              </div>
+              <div class="scene" aria-hidden="true">
+                <div class="lay lay--a card3"><i class="av">A</i><span><b>Arjun</b><small>Haircut + beard</small></span><time>6:00</time></div>
+                <div class="lay lay--b card3"><i class="av av--p">D</i><span><b>Divya</b><small>Hair spa</small></span><time>6:00</time></div>
+                <div class="lay lay--c card3"><i class="av">K</i><span><b>Kavin</b><small>Kids cut</small></span><time>6:30</time></div>
+                <div class="lay lay--d pill3"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> One payment</div>
+              </div>
+            </article>
+            <article class="tile" data-lift>
+              <div class="scene" aria-hidden="true">
+                <div class="lay lay--a slots3"><b>5:30</b><b>6:00</b><b class="on">6:30</b><b>7:00</b><b class="off">7:30</b><b>8:00</b></div>
+              </div>
+              <div class="tile__copy"><h3>Real-time slots</h3><p>See the times each stylist is actually free, right now. Once a slot is yours, nobody else can take it.</p></div>
+            </article>
+            <article class="tile" data-lift>
+              <div class="scene" aria-hidden="true">
+                <div class="lay lay--a queue3"><i></i><i></i><i class="you">You</i></div>
+                <div class="lay lay--d pill3"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> About 20 min</div>
+              </div>
+              <div class="tile__copy"><h3>The queue, live</h3><p>Walking in instead? See how long the wait is before you leave home.</p></div>
+            </article>
+            <article class="tile" data-lift>
+              <div class="scene" aria-hidden="true">
+                <div class="lay lay--b card3 card3--rate"><i class="av">S</i><span><b>Suresh</b><small><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.500L12 17.500l-5.900 3.100 1.200-6.500L2.500 9.500l6.600-.9z"/></svg> 4.8</small></span></div>
+                <div class="lay lay--a card3 card3--rate"><i class="av av--p">M</i><span><b>Meena</b><small><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.500L12 17.500l-5.900 3.100 1.200-6.500L2.500 9.500l6.600-.9z"/></svg> 4.9</small></span></div>
+              </div>
+              <div class="tile__copy"><h3>Choose your stylist</h3><p>Ratings come only from finished bookings. Book the person you trust, or take whoever is free first.</p></div>
+            </article>
+            <article class="tile" data-lift>
+              <div class="scene" aria-hidden="true">
+                <div class="lay lay--a price3"><s>₹200</s><b>₹150</b><small>25% off</small></div>
+              </div>
+              <div class="tile__copy"><h3>Offers &amp; coupons</h3><p>Shop offers apply automatically. Have a coupon? Add it before you pay.</p></div>
+            </article>
+            <article class="tile tile--wide tile--flip" data-lift>
+              <div class="scene" aria-hidden="true">
+                <div class="lay lay--c note3"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span><b>Book again</b><small>Same shop, same stylist</small></span></div>
+                <div class="lay lay--b note3"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span><b>In 30 minutes</b><small>Haircut with Suresh</small></span></div>
+                <div class="lay lay--a note3"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span><b>In 2 hours</b><small>Haircut with Suresh, 6:30 PM</small></span></div>
+              </div>
+              <div class="tile__copy">
+                <h3>Never miss your turn</h3>
+                <p>A nudge 2 hours before your appointment, and again at 30 minutes. Save the shops you love and book them again in a few taps.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <!-- FOR CUSTOMERS -->
-      <section class="section" id="customers" aria-labelledby="customers-title">
-        <div class="container">
-          <header class="section__head reveal">
-            <p class="eyebrow">For customers</p>
-            <h2 id="customers-title">Your time, <span class="grad">respected</span></h2>
-            <p class="section__lede">Everything you need to walk in and sit straight down.</p>
-          </header>
-          <ul class="grid grid--3">
-            <li class="card glass reveal" style="--i: 0">
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
-              <h3>Real-time slots</h3>
-              <p>See the times each stylist is actually free, right now.</p>
-            </li>
-            <li class="card glass reveal" style="--i: 1">
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
-              <h3>No double bookings</h3>
-              <p>Once a slot is yours, nobody else can take it.</p>
-            </li>
-            <li class="card glass reveal" style="--i: 2">
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-user-check"/></svg></span>
-              <h3>Choose your stylist</h3>
-              <p>Book the person you trust, or take whoever is free first.</p>
-            </li>
-            <li class="card glass reveal" style="--i: 3">
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
-              <h3>Add-ons</h3>
-              <p>Add the extras a shop offers to your booking in a tap.</p>
-            </li>
-            <li class="card glass reveal" style="--i: 4">
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span>
-              <h3>Offers &amp; coupons</h3>
-              <p>Shop offers apply automatically. Have a coupon? Add it before you pay.</p>
-            </li>
-            <li class="card glass reveal" style="--i: 5">
-              <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span>
-              <h3>Reminders</h3>
-              <p>A nudge 2 hours before your appointment, and again at 30 minutes.</p>
-            </li>
-          </ul>
+      <!-- DARK OR LIGHT: the phone turns over; the other face is the other theme. -->
+      <section class="look" id="look" aria-labelledby="look-title" data-look>
+        <div class="look__pin container">
+          <div class="look__copy">
+            <h2 id="look-title">After dark, or <em>by daylight</em></h2>
+            <p class="lede">Two looks for the app. Pick yours and it stays.</p>
+            <div class="switch" role="group" aria-label="App look">
+              <button type="button" class="is-on" data-look-set="0" aria-pressed="true">Dark</button>
+              <button type="button" data-look-set="1" aria-pressed="false">Light</button>
+            </div>
+          </div>
+          <div class="look__stage">
+            <figure class="phone3d phone3d--two">
+              <div class="phone3d__front"><img src="assets/screens/04-shop.webp" width="540" height="1200" loading="lazy" decoding="async" alt="A shop's page in the dark look." /><span class="phone3d__shine" aria-hidden="true"></span></div>
+              <div class="phone3d__front phone3d__front--b"><img src="assets/screens/10-shop-light.webp" width="540" height="1200" loading="lazy" decoding="async" alt="The same shop's page in the light look." /></div>
+            </figure>
+          </div>
         </div>
       </section>
 
       <!-- FOR SHOP OWNERS -->
       <section class="section owners" id="owners" aria-labelledby="owners-title">
-        <div class="container owners__inner">
-          <div class="owners__copy">
-            <header class="section__head section__head--left reveal">
-              <p class="eyebrow">For shop owners</p>
-              <h2 id="owners-title">Run every chair from your phone</h2>
-              <p class="section__lede">
-                Bookings, staff and prices in one place. Your chairs stay full and your customers
-                stop waiting at the door.
-              </p>
-            </header>
-            <ul class="owner-list">
-              <li class="reveal" style="--i: 0">
-                <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
-                <div>
-                  <h3>Multi-staff schedules</h3>
-                  <p>Every stylist has their own hours and their own bookings.</p>
-                </div>
-              </li>
-              <li class="reveal" style="--i: 1">
-                <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
-                <div>
-                  <h3>Multiple shops, co-owners</h3>
-                  <p>Run more than one shop, and share a shop with a partner.</p>
-                </div>
-              </li>
-              <li class="reveal" style="--i: 2">
-                <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-scissors"/></svg></span>
-                <div>
-                  <h3>Services, add-ons &amp; discounts</h3>
-                  <p>Set your menu, your prices and your offers. Change them any time.</p>
-                </div>
-              </li>
-            </ul>
-            <div class="money glass reveal">
-              <p class="money__title">No upfront fees. OGSTYLE earns only from the small booking fee customers pay online.</p>
-              <p>
-                Customers pay OGSTYLE's booking fee online when they book, on top of your price.
-                They pay you your full price at the chair, in the ways you accept. If a customer
-                doesn't turn up, OGSTYLE pays you half of the booking fee they paid, before any
-                tax (for a family booking, when nobody in it comes).
-              </p>
-            </div>
+        <div class="container">
+          <header class="head">
+            <h2 id="owners-title">Run every chair <em>from your phone</em></h2>
+            <p class="lede">
+              Bookings, staff and prices in one place. Your chairs stay full and your customers
+              stop waiting at the door.
+            </p>
+          </header>
+          <div class="fan" data-fan>
+            <figure class="phone3d fan__l"><div class="phone3d__front"><img src="assets/screens/09-owner-manage.webp" width="540" height="1200" alt="Managing a shop: details, hours, services, staff and offers." loading="lazy" decoding="async" /><span class="phone3d__shine" aria-hidden="true"></span></div><div class="phone3d__back" aria-hidden="true"><img src="assets/logo-mark.svg" width="96" height="96" alt="" loading="lazy" /></div></figure>
+            <figure class="phone3d fan__c"><div class="phone3d__front"><img src="assets/screens/08-owner-dashboard.webp" width="540" height="1200" alt="The shop owner's dashboard: today's bookings and money to collect at the shop." loading="lazy" decoding="async" /><span class="phone3d__shine" aria-hidden="true"></span></div><div class="phone3d__back" aria-hidden="true"><img src="assets/logo-mark.svg" width="96" height="96" alt="" loading="lazy" /></div></figure>
+            <figure class="phone3d fan__r"><div class="phone3d__front"><img src="assets/screens/11-owner-calendar.webp" width="540" height="1200" alt="The day calendar: every barber in a column with their bookings." loading="lazy" decoding="async" /><span class="phone3d__shine" aria-hidden="true"></span></div><div class="phone3d__back" aria-hidden="true"><img src="assets/logo-mark.svg" width="96" height="96" alt="" loading="lazy" /></div></figure>
           </div>
-          <div class="owners__visual reveal">
-            <figure class="phone phone--tilt">
-              <img
-                src="assets/screens/08-owner-dashboard.webp"
-                width="540"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-                alt="The shop owner's dashboard: today's bookings, money to collect at the shop, each barber's booked time and the next appointments."
-              />
-            </figure>
+          <ul class="tools">
+            <li><h3>Every chair on one calendar</h3><p>Every stylist has their own hours and their own bookings.</p></li>
+            <li><h3>Walk-ins and the counter</h3><p>Add a walk-in, take cash, UPI or card, and see the queue move.</p></li>
+            <li><h3>Close the day</h3><p>Cash, UPI, card and expenses added up, with each person's pay.</p></li>
+            <li><h3>Your menu in minutes</h3><p>Pick your services from a ready list, set your prices and your offers. Change them any time.</p></li>
+            <li><h3>Your team, looked after</h3><p>Hours, days off and a morning list of the day's bookings for each barber.</p></li>
+            <li><h3>More than one shop</h3><p>Run more than one shop, and share a shop with a partner.</p></li>
+          </ul>
+          <div class="money">
+            <p class="money__title">No upfront fees. OGSTYLE earns only from the small booking fee customers pay online.</p>
+            <p>
+              Customers pay OGSTYLE's booking fee online when they book, on top of your price.
+              They pay you your full price at the chair, in the ways you accept. If a customer
+              doesn't turn up, OGSTYLE pays you half of the booking fee they paid, before any
+              tax (for a family booking, when nobody in it comes).
+            </p>
           </div>
         </div>
       </section>
 
       <!-- SCREENSHOTS: the real app, seeded demo data only (assets/screens/). -->
-      <section class="section" id="screens" aria-labelledby="screens-title">
-        <div class="container">
-          <header class="section__head reveal">
-            <p class="eyebrow">Inside the app</p>
-            <h2 id="screens-title">A look around</h2>
-          </header>
-          <div class="carousel reveal" role="region" aria-roledescription="carousel" aria-labelledby="screens-title">
-            <ul class="carousel__track" id="screens-track" tabindex="0" aria-label="App screenshots. Scroll sideways or use the arrow buttons.">
-              <li class="shot" aria-roledescription="slide" aria-label="1 of 8">
-                <img src="assets/screens/03-explore.webp" width="540" height="1200" loading="lazy" decoding="async" alt="Explore: barbershops and salons near you, sorted by distance, with prices and opening status." />
-                <p>Explore shops</p>
-              </li>
-              <li class="shot" aria-roledescription="slide" aria-label="2 of 8">
-                <img src="assets/screens/04-shop.webp" width="540" height="1200" loading="lazy" decoding="async" alt="A salon's page with its services and prices." />
-                <p>Services &amp; prices</p>
-              </li>
-              <li class="shot" aria-roledescription="slide" aria-label="3 of 8">
-                <img src="assets/screens/05-addons.webp" width="540" height="1200" loading="lazy" decoding="async" alt="Choosing add-ons for a booking." />
-                <p>Add extras</p>
-              </li>
-              <li class="shot" aria-roledescription="slide" aria-label="4 of 8">
-                <img src="assets/screens/06-choose-time.webp" width="540" height="1200" loading="lazy" decoding="async" alt="Choosing a stylist and a free time, with the shop's price, the booking fee paid now and the free cancellation deadline shown." />
-                <p>Stylist &amp; time</p>
-              </li>
-              <li class="shot" aria-roledescription="slide" aria-label="5 of 8">
-                <img src="assets/screens/07-review.webp" width="540" height="1200" loading="lazy" decoding="async" alt="Reviewing the booking: the services, the booking fee paid now and the full price paid at the shop." />
-                <p>Review &amp; pay</p>
-              </li>
-              <li class="shot" aria-roledescription="slide" aria-label="6 of 8">
-                <img src="assets/screens/02-home.webp" width="540" height="1200" loading="lazy" decoding="async" alt="The home screen with nearby shops." />
-                <p>Home</p>
-              </li>
-              <li class="shot" aria-roledescription="slide" aria-label="7 of 8">
-                <img src="assets/screens/08-owner-dashboard.webp" width="540" height="1200" loading="lazy" decoding="async" alt="The shop owner's dashboard." />
-                <p>Owner dashboard</p>
-              </li>
-              <li class="shot" aria-roledescription="slide" aria-label="8 of 8">
-                <img src="assets/screens/09-owner-manage.webp" width="540" height="1200" loading="lazy" decoding="async" alt="Managing a shop: details, hours, services, staff and offers." />
-                <p>Manage your shop</p>
-              </li>
-            </ul>
-            <p class="carousel__note">Screens show demo shops, staff and prices.</p>
-            <div class="carousel__controls">
-              <button class="carousel__btn" type="button" data-dir="-1" aria-controls="screens-track" aria-label="Previous screens">
-                <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
-              </button>
-              <button class="carousel__btn" type="button" data-dir="1" aria-controls="screens-track" aria-label="Next screens">
-                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-              </button>
+      <section class="section gallery" id="screens" aria-labelledby="screens-title">
+        <header class="head container"><h2 id="screens-title">A look <em>around</em></h2></header>
+        <div class="flow" role="region" aria-roledescription="carousel" aria-labelledby="screens-title">
+          <ul class="flow__track" id="screens-track" tabindex="0" aria-label="App screenshots. Scroll sideways or use the arrow buttons.">
+            <li class="shot" aria-roledescription="slide" aria-label="1 of 8"><div class="shot__3d"><img src="assets/screens/02-home.webp" width="540" height="1200" loading="lazy" decoding="async" alt="The home screen with nearby shops." /></div><p>Home</p></li>
+            <li class="shot" aria-roledescription="slide" aria-label="2 of 8"><div class="shot__3d"><img src="assets/screens/03-explore.webp" width="540" height="1200" loading="lazy" decoding="async" alt="Barbershops and salons near you, sorted by distance, with prices and opening status." /></div><p>Search</p></li>
+            <li class="shot" aria-roledescription="slide" aria-label="3 of 8"><div class="shot__3d"><img src="assets/screens/04-shop.webp" width="540" height="1200" loading="lazy" decoding="async" alt="A salon's page with its services and prices." /></div><p>Services &amp; prices</p></li>
+            <li class="shot" aria-roledescription="slide" aria-label="4 of 8"><div class="shot__3d"><img src="assets/screens/05-addons.webp" width="540" height="1200" loading="lazy" decoding="async" alt="Choosing add-ons for a booking." /></div><p>Add extras</p></li>
+            <li class="shot" aria-roledescription="slide" aria-label="5 of 8"><div class="shot__3d"><img src="assets/screens/06-choose-time.webp" width="540" height="1200" loading="lazy" decoding="async" alt="Choosing a stylist and a free time, with the shop's price, the booking fee paid now and the free cancellation deadline shown." /></div><p>Stylist &amp; time</p></li>
+            <li class="shot" aria-roledescription="slide" aria-label="6 of 8"><div class="shot__3d"><img src="assets/screens/07-review.webp" width="540" height="1200" loading="lazy" decoding="async" alt="Reviewing the booking: the services, the booking fee paid now and the full price paid at the shop." /></div><p>Review &amp; pay</p></li>
+            <li class="shot" aria-roledescription="slide" aria-label="7 of 8"><div class="shot__3d"><img src="assets/screens/08-owner-dashboard.webp" width="540" height="1200" loading="lazy" decoding="async" alt="The shop owner's dashboard." /></div><p>Owner dashboard</p></li>
+            <li class="shot" aria-roledescription="slide" aria-label="8 of 8"><div class="shot__3d"><img src="assets/screens/09-owner-manage.webp" width="540" height="1200" loading="lazy" decoding="async" alt="Managing a shop: details, hours, services, staff and offers." /></div><p>Manage your shop</p></li>
+          </ul>
+          <div class="flow__bar container">
+            <p class="flow__note">Examples on this page show demo shops, staff, prices and ratings.</p>
+            <div class="flow__controls">
+              <button class="round" type="button" data-dir="-1" aria-controls="screens-track" aria-label="Previous screen"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+              <button class="round" type="button" data-dir="1" aria-controls="screens-track" aria-label="Next screen"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
             </div>
           </div>
         </div>
@@ -352,12 +305,11 @@
            and carry the same PF tags as refund-policy/. Change them together (hard rule 13). -->
       <section class="section" id="faq" aria-labelledby="faq-title">
         <div class="container container--narrow">
-          <header class="section__head reveal">
-            <p class="eyebrow">FAQ</p>
-            <h2 id="faq-title">Good questions</h2>
+          <header class="head">
+            <h2 id="faq-title">Good <em>questions</em></h2>
           </header>
           <div class="faq">
-            <details class="glass reveal">
+            <details class="qa">
               <summary>How much do I pay online?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
               <div class="faq__body">
                 <!-- PF-1 -->
@@ -366,14 +318,14 @@
                 <p>You pay the shop its full price when you visit, in the ways the shop accepts.</p>
               </div>
             </details>
-            <details class="glass reveal">
+            <details class="qa">
               <summary>Does every booking have a booking fee?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
               <div class="faq__body">
                 <!-- PF-3 -->
                 <p>Yes, every booking made in the app, even for a free service. If an OGSTYLE coupon brings the fee under ₹1, you pay nothing online.</p>
               </div>
             </details>
-            <details class="glass reveal">
+            <details class="qa">
               <summary>Can I cancel and get my booking fee back?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
               <div class="faq__body">
                 <!-- PF-4 -->
@@ -384,21 +336,21 @@
                 <p>After the deadline you can still cancel until the appointment starts, but the booking fee is not refunded, and you can no longer change the booking.</p>
               </div>
             </details>
-            <details class="glass reveal">
+            <details class="qa">
               <summary>Can I change the time or stylist?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
               <div class="faq__body">
                 <!-- PF-11 -->
                 <p>Yes, free, before the deadline. Move to another time or another stylist at the same shop. Your deadline then follows the new time.</p>
               </div>
             </details>
-            <details class="glass reveal">
+            <details class="qa">
               <summary>What if the shop cancels?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
               <div class="faq__body">
                 <!-- PF-8 -->
                 <p>You get your whole booking fee back, whenever they cancel. If the shop cancels anyone in a family booking, the whole family's fee is refunded.</p>
               </div>
             </details>
-            <details class="glass reveal">
+            <details class="qa">
               <summary>What if I don't turn up?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
               <div class="faq__body">
                 <!-- PF-7 -->
@@ -407,14 +359,14 @@
                 <p>A coupon on a booking cancelled before the deadline, or by the shop, is released for you to use again. After a late cancel or a no-show it stays used.</p>
               </div>
             </details>
-            <details class="glass reveal">
+            <details class="qa">
               <summary>What happens while I'm paying?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
               <div class="faq__body">
                 <!-- PF-9 -->
                 <p>Your slot is held for 10 minutes so nobody else can take it. If your payment completes after the hold has run out, it is refunded in full. You don't need to ask.</p>
               </div>
             </details>
-            <details class="glass reveal">
+            <details class="qa">
               <summary>When will I get my refund?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
               <div class="faq__body">
                 <!-- PF-12 -->
@@ -423,14 +375,14 @@
                 <p>Refunds go back to the way you paid, through Razorpay. OGSTYLE never sees your card, UPI or bank details.</p>
               </div>
             </details>
-            <details class="glass reveal">
+            <details class="qa">
               <summary>How do shops get paid?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
               <div class="faq__body">
                 <!-- PF-16 -->
                 <p>The booking fee you pay online is OGSTYLE's. The shop collects its full price directly from you at the shop, in the ways the shop accepts; OGSTYLE never holds that money. When a customer doesn't turn up, OGSTYLE pays the shop half of the booking fee that customer paid, before any tax (for a family booking, when nobody in it comes).</p>
               </div>
             </details>
-            <details class="glass reveal">
+            <details class="qa">
               <summary>How do I delete my account?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
               <div class="faq__body">
                 <!-- PF-25 -->
@@ -439,32 +391,33 @@
                 <p>Can't use the app? Email <a href="mailto:support@ogstyle.app?subject=Delete%20my%20account">support@ogstyle.app</a> with the subject “Delete my account” and the mobile number you sign in with. We may ask you to confirm it from the app or with a code sent to that number. Past bookings and payment records are kept as financial records, without your name or number, for a set period, then deleted. The details are on <a href="delete-account/">Delete your account</a> and in our <a href="privacy/">Privacy Policy</a>.</p>
               </div>
             </details>
-            <details class="glass reveal">
+            <details class="qa">
               <summary>Is the app in Tamil?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
               <div class="faq__body">
-                <p>Yes. The app works in English and Tamil, and you can switch in settings.</p>
+                <p>Yes. The app works in English, Tamil and Hindi, and you can switch in settings.</p>
               </div>
             </details>
-            <details class="glass reveal">
+            <details class="qa">
               <summary>Is there an iOS app?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
               <div class="faq__body">
                 <p>OGSTYLE is coming to Android first. An iPhone app is planned for later.</p>
               </div>
             </details>
           </div>
-          <p class="faq__more reveal">
+          <p class="faq__more">
             The full rules are in our <a href="refund-policy/">Refund &amp; Cancellation Policy</a>.
           </p>
         </div>
       </section>
 
       <!-- FINAL CTA -->
-      <section class="section cta" id="get" aria-labelledby="get-title">
+      <section class="cta" id="get" aria-labelledby="get-title">
         <div class="container">
-          <div class="cta__band glass reveal">
-            <h2 id="get-title">Your next cut, <span class="grad">already booked</span></h2>
+          <canvas class="cta__gl" aria-hidden="true"></canvas>
+          <div class="cta__band">
+            <h2 id="get-title">Your next cut, <em>already booked</em></h2>
             <!-- FILL-IN: with the Play listing, change to "Live now in Nagercoil and Kanyakumari. More towns soon." -->
-            <p class="section__lede">Coming soon to Google Play, starting in Nagercoil and Kanyakumari. More towns after that.</p>
+            <p class="lede">Coming soon to Google Play, starting in Nagercoil and Kanyakumari. More towns after that.</p>
             <div class="cta__row">
               <!-- FILL-IN: replace href with the Play Store listing URL once it exists. -->
               <a class="store" href="#get">
