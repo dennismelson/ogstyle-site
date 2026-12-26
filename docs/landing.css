@@ -293,7 +293,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 /* ---------- Customers: layered scenes ---------- */
 .bento { display: grid; gap: 16px; }
 .tile {
-  position: relative; display: grid; align-content: space-between; gap: 8px; overflow: hidden;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 8px; overflow: hidden;
   padding: 26px; min-height: 400px; border-radius: 28px;
   background: linear-gradient(165deg, var(--ink-3), var(--ink-2) 60%);
   border: 1px solid var(--line);
@@ -336,21 +336,25 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 .price3 s { color: var(--text-3); font-size: 1.375rem; }
 .price3 b { font: 500 3.5rem/1 var(--display); color: var(--gold-hi); transform: translateZ(calc(40px * var(--k))); font-variant-numeric: lining-nums; }
 .price3 small { position: absolute; right: -18px; top: -18px; padding: 8px 14px; border-radius: 999px; background: linear-gradient(178deg, #f7dca0, var(--gold)); color: var(--on-gold); font-weight: 600; font-size: 0.9375rem; transform: translateZ(calc(80px * var(--k))); }
+.tile .price3 { --x: -10px; }
 .tile .lay--c.note3 { --y: 88px; --z: 56px; }
 .tile .lay--b.note3 { --y: 0px; --z: 28px; }
 .tile .lay--a.note3 { --y: -90px; --z: 0px; }
 .tile--wide .scene { min-height: 320px; }
 .tile .note3 { width: min(270px, 70vw); }
-@media (min-width: 700px) { .bento { grid-template-columns: 1fr 1fr; } .tile--wide { grid-column: span 2; } }
-@media (min-width: 1100px) {
-  .bento { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+@media (min-width: 700px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile--wide { grid-column: span 2; } }
+@media (min-width: 1360px) {
+  .bento { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
   .tile { min-height: 470px; padding: 32px; }
+  .tile--wide .card3 { width: 272px; --x: -12px; }
   .tile--wide { grid-column: span 2; }
 }
 @media (min-width: 700px) {
-  .tile--wide { grid-template-columns: 1fr 1fr; align-content: stretch; align-items: center; }
+  .tile--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: stretch; align-items: center; }
   .tile--wide .tile__copy { align-self: end; }
   .tile--wide h3 { font-size: 2.25rem; }
+  .tile--flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 28px; }
+  .tile--flip .note3 { width: 236px; --x: -16px; }
 }
 
 /* ---------- Dark or light ---------- */

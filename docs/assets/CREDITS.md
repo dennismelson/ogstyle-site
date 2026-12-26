@@ -2,30 +2,19 @@
 
 ## App screenshots (`screens/`)
 
-Captured 2026-11-22 from the real OGSTYLE app (Android emulator, debug build)
-against a **scratch database seeded with demo data only**
+Captured 2026-12-26 from the real OGSTYLE app (Android emulator, debug build,
+app 0.22.0) against a **scratch database with demo data only**
 (trim-time `SEED_PROFILE=screens`). No real customers, shops, phone numbers or
-bookings appear. Names such as "Arjun", "Joseph Antony" and the shop names are
-seed fixtures.
+bookings appear. Shop, staff and customer names are made up, and so are the
+prices, takings, reviews and ratings. The page says so under the screenshots.
 
-- Location was mocked to Kanyakumari town (8.0860, 77.5410). The screens
-  profile adds three fictional demo shops there (Cape Gents Hair Studio,
-  Sandpiper Ladies Parlour, Sea Breeze Unisex Salon).
-- Re-shot 2026-11-22 after the demo shops were renamed: four names in the
-  first set matched real businesses in Nagercoil and Kanyakumari on Google
-  Maps, and the rest were renamed as a precaution (trim-time
-  `seed-data/catalogue.ts` has the naming rule). Shops show their area only,
-  with no street address.
-- Every shop uses the new-shop defaults: a 10% advance (₹680 → ₹68 online,
-  ₹150 → ₹15) with a ₹10 minimum. This applies to the screens captured on
-  2026-11-22; `06-choose-time.webp` and `07-review.webp` were re-shot later
-  (below).
-- `06-choose-time.webp` and `07-review.webp` were re-shot 2026-12-15, the same
-  way and with the same demo data, after the booking fee replaced the advance
-  (app 0.20.0). They show the booking fee for a ₹680 booking (₹20 online, the
-  full ₹680 at the shop) for a customer who has booked before. `07-review.webp`
-  is scrolled down so the "Pay now" and "Pay at the shop" lines show; its coupon
-  field no longer has a placeholder naming a code, so nothing was blanked.
+- Location was mocked to Nagercoil. Shops show their area only, with no street
+  address.
+- `02-home` to `07-review` are the customer's screens, `08-owner-dashboard`,
+  `09-owner-manage` and `11-owner-calendar` the shop owner's. `10-shop-light`
+  is the same shop as `04-shop` in the Light theme.
+- The booking shown is a ₹350 booking: ₹20 booking fee online, the full
+  ₹350 at the shop.
 
 The shop photos inside the screenshots are free stock photos, listed below.
 They are placeholders until real shop photos replace them.
