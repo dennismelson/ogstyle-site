@@ -347,8 +347,8 @@
     tiles.forEach(function (el, i) {
       if (!near(el)) return;
       var r = el.getBoundingClientRect(), v = window.innerHeight;
-      var late = Number(el.dataset.lift || 0) * (wide.matches ? 0.07 : 0);
-      var up = smooth(glide('t' + i, span(v - (el.classList.contains('tile') ? r.top : el.offsetTop + el.offsetParent.getBoundingClientRect().top), v * (0.05 + late), v * (0.5 + late)), dt)).toFixed(3);
+      var way = el.classList.contains('way'), late = Number(el.dataset.lift || 0) * (wide.matches ? 0.07 : 0) * (way ? 0.4 : 1);
+      var up = smooth(glide('t' + i, span(v - (el.classList.contains('tile') ? r.top : el.offsetTop + el.offsetParent.getBoundingClientRect().top), v * (0.05 + late), v * ((way ? 0.32 : 0.5) + late)), dt)).toFixed(3);
       if (el._up !== up) { el._up = up; el.style.setProperty('--lift', up); }
     });
     if (near(word.parentNode)) {
@@ -361,7 +361,7 @@
       if (ctaMark && near(ctaGl)) {
         var w = ctaMark.width(), h = ctaMark.height(), r = ctaGl.getBoundingClientRect();
         var k = smooth(span(window.innerHeight - r.top, 0, window.innerHeight * 0.8)), f = 1400;
-        ctaMark.draw({ time: t, x: w / 2, y: h * 0.52, focal: f, cam: [-0.17, 0.42, (f * MARK_W) / Math.min(w * 0.92, h * 1.02)],
+        ctaMark.draw({ time: t, x: w / 2, y: h * 0.47, focal: f, cam: [-0.17, 0.42, (f * MARK_W) / Math.min(w * 0.92, h * 1.2)],
           turn: [(1 - k) * -3 + Math.sin(t * 0.5) * 0.25 + pointer.sx * 0.4, 0.04 + pointer.sy * 0.15], tools: 1, snip: snipAt(t), light: lightAt(t), fade: k });
       }
     }

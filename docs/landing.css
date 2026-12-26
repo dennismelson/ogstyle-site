@@ -523,3 +523,50 @@ html:not(.move) .switch { display: none; }
 .week3 .av { width: 38px; height: 38px; font-size: 1.125rem; }
 /* On a phone the bill comes straight after the button, and the small print last. */
 @media (max-width: 899.98px) { .money__main { display: contents; } .money__small { order: 2; } .money .btn { justify-self: start; } .bill { padding-inline: 18px; } }
+
+/* ---------- Get the app: one screen, a ticket for customers and a door sign for owners ---------- */
+.cta { display: grid; align-content: center; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: 88px 0 28px; scroll-margin-top: -88px; }
+.move .cta__gl { height: clamp(150px, 27vh, 270px); }
+.cta__band { gap: 10px; }
+.cta__band h2 { font-size: clamp(2rem, 4.3vw, 4rem); }
+.ways { margin-top: clamp(20px, 3.4vh, 36px); gap: 14px; }
+.way { grid-template: "copy prop" auto "row prop" auto / minmax(0, 1fr) auto; column-gap: 24px; row-gap: 18px; padding: clamp(18px, 2.4vw, 34px); align-content: center; }
+.way__copy { grid-area: copy; align-self: end; } .way .cta__row { grid-area: row; margin: 0; align-self: start; flex-wrap: nowrap; }
+.way h3 { margin: 0; } .way p { margin-top: 8px; max-width: 24em; }
+.way .store { padding: 8px 18px 8px 14px; min-height: 56px; white-space: nowrap; } .way .btn { white-space: nowrap; }
+.way__prop { --k: var(--lift, 1); grid-area: prop; align-self: center; width: 168px; height: 212px; perspective: 800px; }
+/* The ticket: gold, notched where it tears, and ticked when it lands. */
+.pass { height: 100%; display: grid; grid-template-rows: 1fr 58px; color: var(--on-gold); filter: drop-shadow(0 22px 20px rgba(0, 0, 0, 0.75)); transform: rotateX(calc(var(--ry, 0) * -10deg)) rotateY(calc((1 - var(--k)) * -120deg + var(--rx, 0) * 14deg - 12deg)) rotateZ(7deg); transition: transform 0.2s linear; }
+.pass__main { padding: 16px 18px 10px; border-radius: 18px 18px 0 0; background: linear-gradient(150deg, #fdebc2, #e2b55e 60%, #c08f35); -webkit-mask: radial-gradient(circle 10px at 0 100%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 10px at 100% 100%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle 10px at 0 100%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 10px at 100% 100%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; }
+.pass__main small { font-weight: 600; font-size: var(--t-small); }
+.pass__main b { display: block; font: 600 3.25rem/1 var(--display); font-variant-numeric: lining-nums; letter-spacing: -0.02em; }
+.pass__main span { display: block; margin-top: 8px; font-weight: 500; font-size: var(--t-small); line-height: 1.3; }
+.pass__stub { display: flex; align-items: center; gap: 9px; padding: 0 18px; border-radius: 0 0 18px 18px; font-weight: 600; background: linear-gradient(90deg, #5b3f0c 50%, #0000 0) 12px 0 / 9px 2px repeat-x, linear-gradient(150deg, #e2b55e, #b1822d); -webkit-mask: radial-gradient(circle 10px at 0 0, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 10px at 100% 0, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle 10px at 0 0, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 10px at 100% 0, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; }
+.pass .tick { --on: clamp(0, (var(--k) - 0.75) * 5, 1); width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, 0.22); }
+.pass .tick .icon { inset: 0; width: 28px; height: 28px; padding: 6px; border-radius: 50%; color: #f7dca0; background: #14181a; }
+/* The door sign: hangs on two chains, sways, and turns from Closed to Open. */
+.hang { position: relative; height: 100%; transform-origin: 50% 0; transform-style: preserve-3d; }
+.move .hang { animation: sway 5s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotateZ(-2.6deg); } 50% { transform: rotateZ(2.6deg); } }
+.hang::before { content: ''; position: absolute; left: 50%; top: 0; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff3d6, #d8a64a 60%, #8e6518); }
+.hang > i { position: absolute; top: 8px; left: 50%; width: 2px; height: 92px; transform-origin: 50% 0; transform: rotate(42deg); background: repeating-linear-gradient(#f7dca0 0 5px, #8e6518 5px 8px); }
+.hang > i + i { transform: rotate(-42deg); }
+.hang__board { position: absolute; left: -4px; right: -4px; top: 74px; height: 104px; transform-style: preserve-3d; transform: rotateX(calc((1 - clamp(0, (var(--k) - 0.35) * 1.7, 1)) * -180deg)); }
+.hang__board b { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 18px; font: 600 2.75rem/1 var(--display); letter-spacing: 0.02em; backface-visibility: hidden; -webkit-backface-visibility: hidden; color: #aeb6ba; background: linear-gradient(170deg, #39434a, #171d21); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), inset 0 0 0 6px #1b2126, inset 0 0 0 7px rgba(255, 255, 255, 0.2), 0 26px 26px -14px #000; transform: rotateX(180deg); }
+.hang__board b:first-child { font-size: 2.125rem; }
+.hang__board b + b { color: var(--on-gold); background: linear-gradient(170deg, #fdebc2, #e2b55e 52%, #b1822d); box-shadow: inset 0 0 0 5px rgba(255, 246, 220, 0.4), inset 0 0 0 6px rgba(91, 63, 12, 0.5), 0 26px 30px -14px #000, 0 0 60px rgba(239, 197, 120, 0.2); transform: none; }
+@media (min-width: 800px) { .way { min-height: 262px; } }
+@media (min-width: 800px) and (max-width: 1239.98px) { .way { grid-template: "copy prop" auto "row row" auto / minmax(0, 1fr) auto; column-gap: 12px; } .way__prop { zoom: 0.8; } }
+@media (max-width: 899.98px) { .cta { padding-bottom: calc(92px + env(safe-area-inset-bottom)); } .move .cta__gl { height: clamp(104px, 15vh, 200px); } }
+@media (max-width: 699.98px) {
+  .cta__band .lede { display: none; }
+  .ways { margin-top: 16px; gap: 10px; }
+  .way { grid-template: "copy prop" auto "row row" auto / minmax(0, 1fr) auto; column-gap: 10px; row-gap: 12px; padding: 16px 18px; }
+  .way p { font-size: var(--t-small); line-height: 1.42; margin-top: 4px; }
+  .way .store, .way .btn { min-height: 50px; padding: 6px 8px; }
+  .way__prop { zoom: 0.6; }
+}
+@media (max-width: 699.98px) and (max-height: 759.98px) { .move .cta__gl { display: none; } }
+.cta__band .lede { max-width: none; }
+@media (min-width: 800px) { #get-owner { scroll-margin-top: 58vh; } }
+@media (min-width: 600px) and (max-width: 899.98px) { .move .cta__gl { height: 27vh; } }
