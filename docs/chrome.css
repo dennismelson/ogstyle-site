@@ -62,6 +62,19 @@
   --display: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
   --body: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --tamil: 'Noto Sans Tamil', 'Tamil Sangam MN', 'Latha', sans-serif;
+  /* Type: every size on the site is one of these. */
+  --t-hero: clamp(3.1rem, 6.3vw, 7rem);
+  --t-h2: clamp(2.375rem, 5.2vw, 4.75rem);
+  --t-h3: clamp(1.625rem, 2vw, 2rem);
+  --t-lead: clamp(1.0625rem, 1.5vw, 1.25rem);
+  --t-body: 1.0625rem;
+  --t-ui: 1rem;
+  --t-small: 0.9375rem;
+  --t-tab: 0.75rem;
+  /* Space: gaps inside things, between things, and between sections. */
+  --s-1: 8px; --s-2: 12px; --s-3: 20px; --s-4: 32px;
+  --s-head: clamp(32px, 4.4vw, 60px);
+  --s-section: clamp(72px, 9vw, 132px);
   --gutter: 20px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --phone: clamp(210px, 62vw, 290px);
@@ -90,10 +103,10 @@
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 52px; padding: 12px 26px;
   border: 1px solid transparent; border-radius: 999px;
-  font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none; cursor: pointer;
+  font-weight: 600; font-size: var(--t-ui); line-height: 1.2; text-decoration: none; cursor: pointer;
   transition: transform 0.35s var(--ease), background-color 0.25s, border-color 0.25s;
 }
-.btn--sm { min-height: 44px; padding: 8px 20px; font-size: 0.9375rem; }
+.btn--sm { min-height: 44px; padding: 8px 20px; font-size: var(--t-small); }
 .btn--brass { background: linear-gradient(178deg, #f7dca0, var(--gold) 55%, #c08f35); color: var(--on-gold); }
 .btn--ghost { border-color: var(--line); color: var(--pearl); background: rgba(7, 9, 10, 0.5); }
 
@@ -148,7 +161,7 @@
     position: fixed; z-index: 50; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 520px; margin-inline: auto;
     padding: 6px; isolation: isolate;
   }
-  .tab { flex: 1 1 0; min-width: 0; min-height: 60px; flex-direction: column; gap: 5px; font-size: 0.75rem; line-height: 1.1; }
+  .tab { flex: 1 1 0; min-width: 0; min-height: 60px; flex-direction: column; gap: 5px; font-size: var(--t-tab); line-height: 1.1; }
   .tab--how { display: none; }
   /* The page fades out before it reaches the bar, as in the app. */
   .nav::after { content: ''; position: fixed; inset: auto 0 0; height: 118px; pointer-events: none; background: linear-gradient(transparent, var(--bg, var(--ink)) 78%); transition: opacity 0.3s; }
@@ -159,7 +172,7 @@
   .bar { isolation: isolate; }
   .tabs { position: relative; gap: 2px; }
   .tabs::before, .tab--home { display: none; }
-  .tab { gap: 9px; min-height: 48px; padding: 0 15px 0 8px; font-size: 0.9375rem; }
+  .tab { gap: 9px; min-height: 48px; padding: 0 15px 0 8px; font-size: var(--t-small); }
   .tab:hover { color: var(--pearl); }
   .tab.is-on:hover { color: var(--gold-hi); }
   .tabs__lamp { height: 48px; border-radius: 16px; }
@@ -178,7 +191,7 @@
 .footer { position: relative; overflow: clip; border-top: 1px solid rgba(239, 197, 120, 0.3); background: radial-gradient(70% 60% at 50% 100%, rgba(216, 166, 74, 0.2), transparent 75%), linear-gradient(#0d1214, #07090a); padding-top: clamp(56px, 7vw, 96px); }
 .footer__top { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 24px; }
 .footer__brand { grid-column: 1 / -1; display: grid; gap: 16px; justify-items: start; color: var(--text-2); max-width: 24em; }
-.footer__col h3 { font: 500 1.375rem/1.2 var(--display); color: var(--gold-hi); margin-bottom: 10px; }
+.footer__col h3 { font: 500 var(--t-lead)/1.2 var(--display); color: var(--gold-hi); margin-bottom: 10px; }
 .footer__col:last-child { grid-column: 1 / -1; }
 .footer__col a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text-2); text-decoration: none; transition: color 0.2s; }
 .footer__col a:hover { color: var(--gold-hi); }
@@ -189,7 +202,7 @@
 }
 .footer__word span { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(180deg, #ffffff 12%, #b9bec1 50%, rgba(120, 128, 133, 0.12) 96%); padding-bottom: 0.08em; }
 .footer__word span:first-child { background-image: linear-gradient(180deg, #fbe6b8 12%, #d8a64a 50%, rgba(142, 101, 24, 0.12) 96%); }
-.footer__base { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0 28px; border-top: 1px solid var(--line); color: var(--text-3); font-size: 0.9375rem; }
+.footer__base { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0 28px; border-top: 1px solid var(--line); color: var(--text-3); font-size: var(--t-small); }
 .footer__base .round { flex: none; color: var(--gold-hi); }
 @media (min-width: 900px) {
   .footer__top { grid-template-columns: 1.7fr 1fr 1fr 1.2fr; gap: 40px; }
@@ -197,10 +210,10 @@
 }
 @media (max-width: 1023.98px) { .footer { padding-bottom: 86px; } }
 
-.tamil { margin-top: 14px; font-family: var(--tamil); font-size: 1.125rem; color: var(--gold-hi); }
+.tamil { margin-top: 14px; font-family: var(--tamil); font-size: var(--t-lead); color: var(--gold-hi); }
 
 /* Inside the policy pages: their reading styles must not leak into the header and footer. */
-.nav, .footer { font: 400 1.0625rem/1.6 var(--body); color: var(--pearl); -webkit-font-smoothing: antialiased; }
+.nav, .footer { font: 400 var(--t-body)/1.6 var(--body); color: var(--pearl); -webkit-font-smoothing: antialiased; }
 .nav a:focus-visible, .footer a:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 4px; border-radius: 6px; }
 .footer h3 { margin-top: 0; padding: 0; letter-spacing: normal; }
 .footer ul { list-style: none; margin: 0; padding: 0; }

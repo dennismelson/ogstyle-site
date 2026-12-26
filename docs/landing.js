@@ -124,7 +124,9 @@
   var story = $('[data-story]'), storyP = $('.phone3d', story), steps = $$('.step', story), pics = $$('.phone3d__front img', story), halo = $('.halo');
   var look = $('[data-look]'), lookP = $('.phone3d', look), lookBtns = $$('[data-look-set]');
   var word = $('[data-word]');
-  var fan = $('[data-fan]'), tiles = $$('[data-lift]');
+  var dayS = $('[data-day]'), dayP = $('.phone3d', dayS), dayStage = $('.story__stage', dayS), daySteps = $$('.step', dayS), dayPics = $$('.phone3d__front img', dayS), dayNow = $$('.now', dayS);
+  var sun = $('.sun'), moon = $('.sun i + i'), arc = $('.arc');
+  var tiles = $$('[data-lift]');
   var cta = $('.cta'), ctaGl = $('.cta__gl'), ctaMark = null, ctaTried = false;
 
   // Eased copies of each section's scroll progress, so a wheel click glides.
@@ -157,7 +159,7 @@
     var w = window.innerWidth, h = window.innerHeight, big = wide.matches;
     var fly = smooth(span(p, 0.06, 0.68)), intro = 1 - Math.pow(1 - clamp(t / 1.8, 0, 1), 3);
     var focal = Math.max(w * 0.8, h) * 1.25;
-    var markPx = big ? Math.min(w * 0.46, h * 0.9) : h < 700 ? Math.min(w * 0.6, h * 0.27) : Math.min(w * 0.82, h * 0.38);
+    var markPx = big ? Math.min(w * 0.46, h * 0.9) : h < 700 ? Math.min(w * 0.6, h * 0.27) : Math.min(w * 0.82, h * (w < 600 ? 0.38 : 0.46));
     var d0 = (focal * MARK_W) / markPx;
     var dist = mix(d0, -0.9, Math.pow(fly, 0.8));
     dist += (1 - intro) * d0 * 0.7;
@@ -167,7 +169,7 @@
       if (dist >= -0.7) mark.draw({
         time: t,
         x: mix(big ? w * 0.745 : w * 0.5, w / 2, aim),
-        y: mix(big ? h * 0.46 : h < 700 ? h * 0.225 : h * 0.265, big ? h * 0.5 : h * 0.62, aim),
+        y: mix(big ? h * 0.46 : h < 700 ? h * 0.225 : h * (w < 600 ? 0.265 : 0.33), big ? h * 0.5 : h * 0.62, aim),
         focal: focal,
         cam: [mix(-0.17, RING[0], aim), mix(0.42, RING[1], aim), dist],
         turn: [
@@ -232,14 +234,65 @@
     });
   });
 
-  var fanP = $$('.phone3d', fan);
-  var drawFan = function () {
-    var r = fan.getBoundingClientRect(), v = window.innerHeight;
-    var k = smooth(glide('fan', span(v - r.top, v * 0.15, v * 0.95), dt)), tilt = mix(38, 0, k), s = wide.matches ? 74 : 56;
-    fanP[0].style.transform = 'translate3d(' + (-s * k).toFixed(1) + '%,' + mix(20, 6, k).toFixed(1) + '%,' + mix(-60, -170, k).toFixed(0) + 'px) rotateX(' + tilt.toFixed(1) + 'deg) rotateY(' + (26 * k).toFixed(1) + 'deg)';
-    fanP[1].style.transform = 'translate3d(0,' + mix(16, 0, k).toFixed(1) + '%,40px) rotateX(' + tilt.toFixed(1) + 'deg) rotateY(' + (pointer.sx * 8).toFixed(1) + 'deg)';
-    fanP[2].style.transform = 'translate3d(' + (s * k).toFixed(1) + '%,' + mix(20, 6, k).toFixed(1) + '%,' + mix(-60, -170, k).toFixed(0) + 'px) rotateX(' + tilt.toFixed(1) + 'deg) rotateY(' + (-26 * k).toFixed(1) + 'deg)';
+  // A day at the shop: the sun climbs, crosses behind the phone and sets as a pearl moon.
+  var hour = -1;
+  var drawDay = function (p) {
+    var a = smooth(span(p, 0.24, 0.42)), b = smooth(span(p, 0.60, 0.78)), turns = a + b;
+    var now = turns < 0.5 ? 0 : turns < 1.5 ? 1 : 2;
+    if (now !== hour) {
+      hour = now;
+      [daySteps, dayPics, dayNow].forEach(function (set) { set.forEach(function (s, i) { s.classList.toggle('is-on', i === now); }); });
+    }
+    var mid = Math.sin((turns % 1) * Math.PI);
+    dayP.style.transform = 'translate3d(0,' + (-mid * 18).toFixed(1) + 'px,' + (-mid * 150).toFixed(1) + 'px) rotateY(' + (-turns * 360 + 16 - p * 26 + pointer.sx * 8).toFixed(2) + 'deg) rotateX(' + (5 - pointer.sy * 5).toFixed(2) + 'deg)';
+    dayP.style.setProperty('--shine', mix(-60, 60, p).toFixed(1));
+    var ph = dayP.offsetWidth, R = Math.min(dayStage.offsetWidth * 0.47, ph * 1.12), th = Math.PI * (1 - mix(0.04, 0.96, p)), cy = ph * (wide.matches ? 0.1 : -0.15), H = R * 1.05;
+    if (arc._r !== R) { arc._r = R; arc.style.width = 2 * R + 'px'; arc.style.height = 2 * H + 'px'; arc.style.marginLeft = -R + 'px'; arc.style.marginTop = (cy - H) + 'px'; }
+    sun.style.transform = 'translate3d(' + (Math.cos(th) * R).toFixed(1) + 'px,' + (cy - Math.sin(th) * H).toFixed(1) + 'px,0) scale(' + (0.8 + 0.3 * Math.sin(th)).toFixed(3) + ')';
+    moon.style.opacity = smooth(span(p, 0.62, 0.8)).toFixed(3);
   };
+
+  // Headings rise word by word as they come up the screen.
+  var words = [];
+  $$('main h2').forEach(function (h) {
+    if (h.closest('.hero')) return;
+    var n = 0;
+    var cut = function (el) {
+      Array.prototype.slice.call(el.childNodes).forEach(function (c) {
+        if (c.nodeType === 1) { cut(c); return; }
+        var f = document.createDocumentFragment();
+        c.nodeValue.split(/(\s+)/).forEach(function (t) {
+          if (!t.trim()) { if (t) f.appendChild(document.createTextNode(' ')); return; }
+          var s = document.createElement('span'); s.className = 'w'; s.textContent = t; s._n = n++; f.appendChild(s);
+        });
+        el.replaceChild(f, c);
+      });
+    };
+    cut(h);
+    words.push({ h: h, w: $$('.w', h), k: 'h' + words.length, last: '' });
+  });
+  var rise = function (o) {
+    if (!near(o.h, 0.1)) return;
+    var v = window.innerHeight, k = glide(o.k, span(v - o.h.getBoundingClientRect().top, 0, v * 0.42), dt), id = k.toFixed(3);
+    if (id === o.last) return;
+    o.last = id;
+    o.w.forEach(function (s) {
+      var q = 1 - Math.pow(1 - span(k, s._n * 0.07, s._n * 0.07 + 0.5), 3);
+      s.style.transform = 'translate3d(0,' + ((1 - q) * 70).toFixed(1) + '%,0) rotate(' + ((1 - q) * 7).toFixed(2) + 'deg)';
+      s.style.opacity = q.toFixed(3);
+    });
+  };
+
+  // The pointer's light runs along a card's edge, and the card leans to it.
+  if (window.matchMedia('(hover: hover)').matches) $$('.tile, .tools li, .way, .money, .qa').forEach(function (el) {
+    el.classList.add('lit');
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      el.style.setProperty('--rx', (x * 2 - 1).toFixed(3)); el.style.setProperty('--ry', (y * 2 - 1).toFixed(3));
+    });
+    el.addEventListener('pointerleave', function () { el.style.setProperty('--rx', 0); el.style.setProperty('--ry', 0); });
+  });
 
   var dt = 0.016, prev = 0, start = 0;
   var frame = function (ms) {
@@ -254,11 +307,14 @@
     if (near(hero)) drawHero(glide('hero', pinned(hero), dt), t);
     if (near(story, 0.2)) drawStory(glide('story', pinned(story), dt));
     if (near(look, 0.2)) drawLook(glide('look', pinned(look), dt));
-    if (near(fan, 0.1)) drawFan();
+    if (near(dayS, 0.2)) drawDay(glide('day', pinned(dayS), dt));
+    words.forEach(rise);
     tiles.forEach(function (el, i) {
       if (!near(el)) return;
       var r = el.getBoundingClientRect(), v = window.innerHeight;
-      el.style.setProperty('--lift', smooth(glide('t' + i, span(v - r.top, v * 0.10, v * 0.62), dt)).toFixed(3));
+      var late = Number(el.dataset.lift || 0) * (wide.matches ? 0.07 : 0);
+      var up = smooth(glide('t' + i, span(v - (el.classList.contains('tile') ? r.top : el.offsetTop + el.offsetParent.getBoundingClientRect().top), v * (0.05 + late), v * (0.5 + late)), dt)).toFixed(3);
+      if (el._up !== up) { el._up = up; el.style.setProperty('--lift', up); }
     });
     if (near(word.parentNode)) {
       var up = smooth(glide('word', span(window.innerHeight - word.getBoundingClientRect().top, 0, word.offsetHeight), dt));

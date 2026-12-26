@@ -145,7 +145,7 @@
             <ol class="steps">
               <li class="step is-on">
                 <span class="step__n" aria-hidden="true">1</span>
-                <div><h3>Find a shop</h3><p>Browse barbershops and salons near you.</p></div>
+                <div><h3>Find a shop</h3><p>See barbershops and salons near you, with their ratings, prices and opening hours.</p></div>
               </li>
               <li class="step">
                 <span class="step__n" aria-hidden="true">2</span>
@@ -165,7 +165,7 @@
       </section>
 
       <!-- FOR CUSTOMERS: small scenes built in layers; each one lifts apart as it comes into view. -->
-      <section class="section" id="customers" aria-labelledby="customers-title">
+      <section class="section lamp" id="customers" aria-labelledby="customers-title">
         <div class="container">
           <header class="head">
             <h2 id="customers-title">Your time, <em>respected</em></h2>
@@ -245,30 +245,38 @@
         </div>
       </section>
 
-      <!-- FOR SHOP OWNERS -->
-      <section class="section owners" id="owners" aria-labelledby="owners-title">
-        <div class="container">
-          <header class="head">
-            <h2 id="owners-title">Run every chair <em>from your phone</em></h2>
-            <p class="lede">
-              Bookings, staff and prices in one place. Your chairs stay full and your customers
-              stop waiting at the door.
-            </p>
-          </header>
-          <div class="fan" data-fan>
-            <figure class="phone3d fan__l"><div class="phone3d__front"><img src="assets/screens/09-owner-manage.webp" width="540" height="1200" alt="Managing a shop: details, hours, services, staff and offers." loading="lazy" decoding="async" /><span class="phone3d__shine" aria-hidden="true"></span></div><div class="phone3d__back" aria-hidden="true"><img src="assets/logo-mark.svg" width="96" height="96" alt="" loading="lazy" /></div></figure>
-            <figure class="phone3d fan__c"><div class="phone3d__front"><img src="assets/screens/08-owner-dashboard.webp" width="540" height="1200" alt="The shop owner's dashboard: today's bookings and money to collect at the shop." loading="lazy" decoding="async" /><span class="phone3d__shine" aria-hidden="true"></span></div><div class="phone3d__back" aria-hidden="true"><img src="assets/logo-mark.svg" width="96" height="96" alt="" loading="lazy" /></div></figure>
-            <figure class="phone3d fan__r"><div class="phone3d__front"><img src="assets/screens/11-owner-calendar.webp" width="540" height="1200" alt="The day calendar: every barber in a column with their bookings." loading="lazy" decoding="async" /><span class="phone3d__shine" aria-hidden="true"></span></div><div class="phone3d__back" aria-hidden="true"><img src="assets/logo-mark.svg" width="96" height="96" alt="" loading="lazy" /></div></figure>
+      <!-- FOR SHOP OWNERS: one day at the shop, from opening to closing. -->
+      <section class="story day" id="owners" aria-labelledby="owners-title" data-day>
+        <div class="story__pin container">
+          <div class="story__copy day__copy">
+            <h2 id="owners-title">Your shop's day, <em>on one phone</em></h2>
+            <p class="lede">Bookings, walk-ins, staff and money in one place. No notebook needed.</p>
+            <ol class="steps">
+              <li class="step is-on"><span class="step__n">9<small>am</small></span><div><h3>Every chair on one calendar</h3><p>See the whole day at a glance. Every stylist has their own hours and their own bookings.</p></div></li>
+              <li class="step"><span class="step__n">1<small>pm</small></span><div><h3>Walk-ins and the counter</h3><p>Add a walk-in, take cash, UPI or card, and see the queue move.</p></div></li>
+              <li class="step"><span class="step__n">9<small>pm</small></span><div><h3>Close the day</h3><p>Cash, UPI, card and expenses added up, with each person's pay.</p></div></li>
+            </ol>
           </div>
+          <div class="story__stage">
+            <span class="arc" aria-hidden="true"></span>
+            <span class="sun" aria-hidden="true"><i></i><i></i></span>
+            <figure class="phone3d phone3d--story"><div class="phone3d__front"><img src="assets/screens/11-owner-calendar.webp" width="540" height="1200" alt="The day calendar: every barber in a column with their bookings." loading="lazy" decoding="async" class="is-on" /><img src="assets/screens/08-owner-dashboard.webp" width="540" height="1200" alt="The shop owner's dashboard: money today, bookings and the walk-in button." loading="lazy" decoding="async" /><img src="assets/screens/08-owner-dashboard.webp" width="540" height="1200" alt="The dashboard at closing time, with the day's money by cash, UPI and card." loading="lazy" decoding="async" /><span class="phone3d__shine" aria-hidden="true"></span></div><div class="phone3d__back" aria-hidden="true"><img src="assets/logo-mark.svg" width="96" height="96" alt="" loading="lazy" /></div></figure>
+            <div aria-hidden="true">
+              <div class="now is-on"><span class="tile3 tile3--gold"><svg class="icon" aria-hidden="true"><use href="#i-days"/></svg></span><span><b>7 visits today</b><small>Joseph, Xavier and the team</small></span></div>
+              <div class="now"><span class="tile3 tile3--gold"><svg class="icon" aria-hidden="true"><use href="#i-walk"/></svg></span><span><b>Walk-in added</b><small>Joseph is free now</small></span></div>
+              <div class="now"><span class="tile3 tile3--gold"><svg class="icon" aria-hidden="true"><use href="#i-banknote"/></svg></span><span><b>Money today</b><small>4 payments</small></span><strong>₹960</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section owners lamp" aria-label="More for shop owners">
+        <div class="container">
           <ul class="tools">
-            <li><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-days"/></svg></span><h3>Every chair on one calendar</h3><p>Every stylist has their own hours and their own bookings.</p></li>
-            <li><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-walk"/></svg></span><h3>Walk-ins and the counter</h3><p>Add a walk-in, take cash, UPI or card, and see the queue move.</p></li>
-            <li><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-banknote"/></svg></span><h3>Close the day</h3><p>Cash, UPI, card and expenses added up, with each person's pay.</p></li>
-            <li><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span><h3>Your menu in minutes</h3><p>Pick your services from a ready list, set your prices and your offers. Change them any time.</p></li>
-            <li><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Your team, looked after</h3><p>Hours, days off and a morning list of the day's bookings for each barber.</p></li>
-            <li><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-store"/></svg></span><h3>More than one shop</h3><p>Run more than one shop, and share a shop with a partner.</p></li>
+            <li data-lift="0"><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span><h3>Your menu in minutes</h3><p>Pick your services from a ready list, set your prices and your offers. Change them any time.</p></li>
+            <li data-lift="1"><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Your team, looked after</h3><p>Hours, days off and a morning list of the day's bookings for each barber.</p></li>
+            <li data-lift="2"><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-store"/></svg></span><h3>More than one shop</h3><p>Run more than one shop, and share a shop with a partner.</p></li>
           </ul>
-          <div class="money">
+          <div class="money" data-lift>
             <div class="money__main">
               <p class="money__title">No upfront fees. OGSTYLE earns only from the small booking fee customers pay online.</p>
               <a class="btn btn--brass" href="#get-owner">Add your shop <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
@@ -284,8 +292,8 @@
       </section>
 
       <!-- SCREENSHOTS: the real app, seeded demo data only (assets/screens/). -->
-      <section class="section gallery" id="screens" aria-labelledby="screens-title">
-        <header class="head container"><h2 id="screens-title">A look <em>around</em></h2></header>
+      <section class="section gallery lamp" style="--at: 24%" id="screens" aria-labelledby="screens-title">
+        <header class="head container"><h2 id="screens-title">Inside <em>the app</em></h2></header>
         <div class="flow" role="region" aria-roledescription="carousel" aria-labelledby="screens-title">
           <ul class="flow__track" id="screens-track" tabindex="0" aria-label="App screenshots. Scroll sideways or use the arrow buttons.">
             <li class="shot" aria-roledescription="slide" aria-label="1 of 9"><div class="shot__3d"><img src="assets/screens/02-home.webp" width="540" height="1200" loading="lazy" decoding="async" alt="The home screen: categories, top picks near you with their ratings, and more shops." /></div><p>Home</p></li>
@@ -310,7 +318,7 @@
 
       <!-- FAQ. Refund answers are worded from POLICY-FACTS (trim-time docs/POLICY-FACTS.md)
            and carry the same PF tags as refund-policy/. Change them together (hard rule 13). -->
-      <section class="section faqs" id="faq" aria-labelledby="faq-title">
+      <section class="section faqs lamp" id="faq" aria-labelledby="faq-title">
         <div class="container faqs__grid">
           <div class="faqs__side">
             <h2 id="faq-title">Good <em>questions</em></h2>
@@ -470,7 +478,7 @@
             <p class="lede">For barbershops and salons across Tamil Nadu. Coming soon to iPhone and Android.</p>
           </div>
           <div class="ways">
-            <article class="way">
+            <article class="way" data-lift="0">
               <span class="tile3 tile3--gold tile3--big" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-scissors"/></svg></span>
               <h3>I want to book</h3>
               <p>Find a barbershop or salon near you and choose your time. For you, or for the whole family.</p>
@@ -480,7 +488,7 @@
               <span class="store"><svg class="store__logo" aria-hidden="true"><use href="#i-play"/></svg><span class="store__text"><small>Coming soon to</small> <strong>Google Play</strong></span></span>
               </div>
             </article>
-            <article class="way way--gold" id="get-owner">
+            <article class="way way--gold" id="get-owner" data-lift="1">
               <span class="tile3 tile3--gold tile3--big" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-store"/></svg></span>
               <h3>I own a shop</h3>
               <p>No upfront fees. Tell us about your barbershop or salon and we'll help you set it up.</p>
