@@ -69,6 +69,7 @@
       <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
       <symbol id="i-call" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
       <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></symbol>
       <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
       <symbol id="i-play" viewBox="0 0 24 24"><path d="M4.5 2.8 14.2 12l-9.7 9.2c-.4-.2-.7-.7-.7-1.3V4.1c0-.6.3-1.1.7-1.3Z" fill="currentColor" stroke="none" opacity=".85"/><path d="m17.3 8.9-3.1 3.1 3.1 3.1 3.4-1.9c.9-.5.9-1.9 0-2.4Z" fill="currentColor" stroke="none"/><path d="M4.5 2.8c.3-.2.8-.2 1.2 0l11.6 6.1-3.1 3.1Zm0 18.4 9.7-9.2 3.1 3.1-11.6 6.1c-.4.2-.9.2-1.2 0Z" fill="currentColor" stroke="none" opacity=".65"/></symbol>
@@ -283,21 +284,33 @@
       <section class="section owners lamp" aria-label="More for shop owners">
         <div class="container">
           <ul class="tools">
-            <li data-lift="0"><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span><h3>Your menu in minutes</h3><p>Pick your services from a ready list, set your prices and your offers. Change them any time.</p></li>
-            <li data-lift="1"><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Your team, looked after</h3><p>Hours, days off and a morning list of the day's bookings for each barber.</p></li>
-            <li data-lift="2"><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-store"/></svg></span><h3>More than one shop</h3><p>Run more than one shop, and share a shop with a partner.</p></li>
+            <li data-lift="0"><div class="scene" aria-hidden="true"><div class="prop menu3"><div class="row3"><i class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i><span><b>Haircut</b><small>30 min</small></span><time>₹250</time></div><div class="row3"><i class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i><span><b>Beard trim</b><small>15 min</small></span><time>₹100</time></div><div class="row3 row3--offer"><i class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i><span><b>Hair spa</b><small>45 min</small></span><time><s>₹800</s> ₹600</time></div></div></div><h3>Your menu in minutes</h3><p>Pick your services from a ready list, set your prices and your offers. Change them any time.</p></li>
+            <li data-lift="1"><div class="scene" aria-hidden="true"><div class="prop week3"><span></span><small>M</small><small>T</small><small>W</small><small>T</small><small>F</small><small>S</small><small>S</small><i class="av">J</i><u></u><u class="off">Off</u><u></u><u></u><u></u><u></u><u></u><i class="av av--p">P</i><u></u><u></u><u></u><u class="off">Off</u><u></u><u></u><u></u><i class="av">X</i><u class="off">Off</u><u></u><u></u><u></u><u></u><u></u><u class="off">Off</u></div></div><h3>Your team, looked after</h3><p>Hours, days off and a morning list of the day's bookings for each barber.</p></li>
+            <li data-lift="2"><div class="scene" aria-hidden="true"><div class="prop deck3"><div class="shop3"><span class="tile3 tile3--gold"><svg class="icon" aria-hidden="true"><use href="#i-store"/></svg></span><span><b>Shop one</b><small>Today, 12 visits</small></span><strong>₹4,200</strong></div><div class="shop3"><span class="tile3 tile3--gold"><svg class="icon" aria-hidden="true"><use href="#i-store"/></svg></span><span><b>Shop two</b><small>Today, 9 visits</small></span><strong>₹3,150</strong></div><div class="pill3"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> You + a partner</div></div></div><h3>More than one shop</h3><p>Run more than one shop, and share a shop with a partner.</p></li>
           </ul>
           <div class="money" data-lift>
             <div class="money__main">
-              <p class="money__title">No upfront fees. OGSTYLE earns only from the small booking fee customers pay online.</p>
+              <h3 class="money__title">Your price. <em>All of it.</em></h3>
+              <p class="money__lead">No upfront fees. OGSTYLE earns only from the small booking fee customers pay online.</p>
               <a class="btn btn--brass" href="#get-owner">Add your shop <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-            </div>
-            <p>
-              Customers pay OGSTYLE's booking fee online when they book, on top of your price.
+              <p class="money__small">Customers pay OGSTYLE's booking fee online when they book, on top of your price.
               They pay you your full price at the chair, in the ways you accept. If a customer
               doesn't turn up, OGSTYLE pays you half of the booking fee they paid, before any
               tax (for a family booking, when nobody in it comes).
             </p>
+            </div>
+            <div class="till" data-till aria-hidden="true">
+              <div class="till__slot"></div>
+              <div class="till__mouth"><div class="bill">
+                <p class="bill__top"><b>Your shop</b><small>Example bill</small></p>
+                <p><span>Haircut</span><span>₹250</span></p>
+                <p><span>Beard trim</span><span>₹100</span></p>
+                <p class="bill__sum"><span>You get<small>at the chair</small></span><strong>₹350</strong></p>
+                <p class="bill__fee"><span>Booking fee, paid online to OGSTYLE by the customer</span><span>₹20</span></p>
+              </div></div>
+              <div class="stamp"><b>Full price</b><small>yours</small></div>
+              <div class="coin"><span></span><span></span><span></span><span></span><span></span><b>₹</b><b>₹</b></div>
+            </div>
           </div>
         </div>
       </section>
@@ -543,7 +556,7 @@
           <div class="care__ways">
             <a class="reach reach--call" href="tel:+919042911663"><span class="tile3" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg></span><span><small>Call us</small><b>90429 11663</b></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="reach" href="https://wa.me/919042911663" rel="noopener"><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg></span><span><small>Message us</small><b>WhatsApp</b></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="reach" href="mailto:support@ogstyle.app"><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Email</small><b>support@ogstyle.app</b></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="reach reach--mail" href="mailto:support@ogstyle.app"><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Email</small><b>support@ogstyle.app</b></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </section>
         <div class="footer__top">

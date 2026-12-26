@@ -127,6 +127,7 @@
   var dayS = $('[data-day]'), dayP = $('.phone3d', dayS), dayStage = $('.story__stage', dayS), daySteps = $$('.step', dayS), dayPics = $$('.phone3d__front img', dayS), dayNow = $$('.now', dayS);
   var sun = $('.sun'), moon = $('.sun i + i'), arc = $('.arc');
   var tiles = $$('[data-lift]').filter(function (el) { return !el.closest('[data-wheel]'); });
+  var till = $('[data-till]');
   var wheel = $('[data-wheel]'), wheelStage = $('.wheel__stage', wheel), wheelBox = $('.bento', wheel), rides = $$('.tile', wheel), turns = $$('[data-turn]', wheel), rail = $('.wheel__rail', wheel), pole = $('.pole', wheel), stripes = $('.pole__glass i', wheel);
   var cta = $('.cta'), ctaGl = $('.cta__gl'), ctaMark = null, ctaTried = false;
 
@@ -339,6 +340,7 @@
     if (near(hero)) drawHero(glide('hero', pinned(hero), dt), t);
     if (near(story, 0.2)) drawStory(glide('story', pinned(story), dt));
     if (near(wheel, 0.2)) drawWheel(glide('wheel', pinned(wheel), dt), t);
+    if (near(till)) till.style.setProperty('--print', smooth(glide('till', span(window.innerHeight - till.getBoundingClientRect().top, window.innerHeight * 0.12, window.innerHeight * 0.62), dt)).toFixed(3));
     if (near(look, 0.2)) drawLook(glide('look', pinned(look), dt));
     if (near(dayS, 0.2)) drawDay(glide('day', pinned(dayS), dt));
     words.forEach(rise);
