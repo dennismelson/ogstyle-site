@@ -14,6 +14,7 @@
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
     <link rel="manifest" href="../site.webmanifest" />
+    <script src="../clock.js" defer></script>
   </head>
   <body id="page">
     <a class="skip" href="#text">Skip to content</a>
@@ -37,7 +38,10 @@
           <a class="tab" href="../#screens"><span class="tile3" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-phone"/></svg></span><span>Screens</span></a>
           <a class="tab" href="../#faq"><span class="tile3" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-help"/></svg></span><span>FAQ</span></a>
         </nav>
-        <a class="btn btn--brass btn--sm nav__cta" href="../#get">Get the app</a>
+        <div class="bar__end">
+          <a class="ring" href="tel:+919042911663" aria-label="Call us, 24/7: 90429 11663"><span class="ring__dial" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-call"/></svg><i></i></span><span class="ring__text"><small>Call us, 24/7</small><b>90429 11663</b></span></a>
+          <a class="btn btn--brass btn--sm nav__cta" href="../#get">Get the app</a>
+        </div>
       </div>
     </header>
 
@@ -111,6 +115,36 @@
 
     <footer class="footer">
       <div class="container">
+        <!-- Call us: the O of the mark is the clock, its hands are the scissors, and a sun or moon rides the rim. -->
+        <section class="care" aria-label="Call us, 24/7">
+          <svg class="clock" data-clock viewBox="-104 -104 208 208" aria-hidden="true">
+            <defs>
+              <linearGradient id="c-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".32" stop-color="#9aa3a8"/><stop offset=".5" stop-color="#f3f5f6"/><stop offset=".72" stop-color="#6f787d"/><stop offset="1" stop-color="#d9dddf"/></linearGradient>
+              <linearGradient id="c-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbe6b8"/><stop offset=".5" stop-color="#e2b55e"/><stop offset=".52" stop-color="#a87a28"/><stop offset="1" stop-color="#d8a64a"/></linearGradient>
+              <radialGradient id="c-face" cx=".4" cy=".3"><stop offset="0" stop-color="#273036"/><stop offset="1" stop-color="#090c0e"/></radialGradient>
+            </defs>
+            <circle r="84" fill="url(#c-face)"/>
+            <circle r="73" fill="none" stroke="#78828a" stroke-width="3" stroke-dasharray=".9 6.745"/>
+            <circle r="71" fill="none" stroke="#efc578" stroke-width="8" stroke-dasharray="2.4 34.776" stroke-dashoffset="1.2"/>
+            <circle r="90" fill="none" stroke="url(#c-ring)" stroke-width="14"/>
+            <circle r="82.5" fill="none" stroke="#efc578" stroke-opacity=".5"/>
+            <g class="clock__h"><path d="M0-48 6-6 3 14H-3L-5-6Z" fill="url(#c-gold)"/><ellipse cy="28" rx="10" ry="14" fill="none" stroke="#d8a64a" stroke-width="5"/></g>
+            <g class="clock__m"><path d="M0-70 5-6 3 14H-3L-4-6Z" fill="url(#c-gold)"/><ellipse cy="28" rx="10" ry="14" fill="none" stroke="#efc578" stroke-width="5"/></g>
+            <g class="clock__s"><path d="M0-74V18" stroke="#f2efe8" stroke-width="1.4"/></g>
+            <circle r="5.5" fill="#fbe6b8"/><circle r="2" fill="#5b3f0c"/>
+            <g class="clock__bead"><circle cy="-90" r="9"/></g>
+          </svg>
+          <div class="care__copy">
+            <p class="care__big">24<i>/</i>7</p>
+            <h2 class="care__title">Day or night, <em>call us</em></h2>
+            <p class="care__now"><i aria-hidden="true"></i><span data-now>We're open, day and night.</span></p>
+          </div>
+          <div class="care__ways">
+            <a class="reach reach--call" href="tel:+919042911663"><span class="tile3" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-call"/></svg></span><span><small>Call us</small><b>90429 11663</b></span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-arrow"/></svg></a>
+            <a class="reach" href="https://wa.me/919042911663" rel="noopener"><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-message"/></svg></span><span><small>Message us</small><b>WhatsApp</b></span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-arrow"/></svg></a>
+            <a class="reach" href="mailto:support@ogstyle.app"><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-mail"/></svg></span><span><small>Email</small><b>support@ogstyle.app</b></span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-arrow"/></svg></a>
+          </div>
+        </section>
         <div class="footer__top">
           <div class="footer__brand">
             <a class="logo logo--big" href="../" aria-label="OGSTYLE, back to top"><img class="logo__og" src="../assets/logo-3d.webp" width="360" height="212" alt="" /><span class="logo__style" aria-hidden="true">STYLE</span></a>
@@ -127,24 +161,16 @@
               <li><a href="../#faq">Questions</a></li>
             </ul>
           </nav>
-          <nav class="footer__col" aria-label="Policies">
+          <nav class="footer__col" aria-label="Policies and contact">
             <h3>Policies</h3>
             <ul>
               <li><a href="../terms/">Terms of Service</a></li>
               <li><a href="../privacy/">Privacy Policy</a></li>
               <li><a href="../refund-policy/">Refund &amp; Cancellation</a></li>
               <li><a href="../delete-account/">Delete your account</a></li>
+              <li><a href="../contact/" aria-current="page">Contact Us</a></li>
             </ul>
           </nav>
-          <div class="footer__col">
-            <h3>Talk to us</h3>
-            <a class="call" href="tel:+919042911663"><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-call"/></svg></span><span><strong>90429 11663</strong><small><i aria-hidden="true"></i>Call us, 24/7</small></span></a>
-            <ul>
-              <li><a href="https://wa.me/919042911663" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-message"/></svg> WhatsApp</a></li>
-              <li><a href="mailto:support@ogstyle.app"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-mail"/></svg> support@ogstyle.app</a></li>
-              <li><a href="../contact/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#i-pin"/></svg> Contact Us</a></li>
-            </ul>
-          </div>
         </div>
         <p class="footer__word" aria-hidden="true" data-word><span>OG</span><span>STYLE</span></p>
         <div class="footer__base">

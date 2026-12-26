@@ -126,7 +126,8 @@
   var word = $('[data-word]');
   var dayS = $('[data-day]'), dayP = $('.phone3d', dayS), dayStage = $('.story__stage', dayS), daySteps = $$('.step', dayS), dayPics = $$('.phone3d__front img', dayS), dayNow = $$('.now', dayS);
   var sun = $('.sun'), moon = $('.sun i + i'), arc = $('.arc');
-  var tiles = $$('[data-lift]');
+  var tiles = $$('[data-lift]').filter(function (el) { return !el.closest('[data-wheel]'); });
+  var wheel = $('[data-wheel]'), wheelStage = $('.wheel__stage', wheel), wheelBox = $('.bento', wheel), rides = $$('.tile', wheel), turns = $$('[data-turn]', wheel), rail = $('.wheel__rail', wheel), pole = $('.pole', wheel), stripes = $('.pole__glass i', wheel);
   var cta = $('.cta'), ctaGl = $('.cta__gl'), ctaMark = null, ctaTried = false;
 
   // Eased copies of each section's scroll progress, so a wheel click glides.
@@ -234,6 +235,37 @@
     });
   });
 
+  // Customers: the cards ride a helix round a barber pole. One stops in front at each step.
+  var LAST = rides.length - 1, ride = -1, STRIPE = 99 / Math.cos(42 * Math.PI / 180);
+  var drawWheel = function (p, t) {
+    var q = clamp(p * 1.08 - 0.04, 0, 1) * LAST, i = Math.floor(q), f = i + smooth(span(q - i, 0.24, 0.76)), big = wide.matches;
+    var sh = wheelStage.offsetHeight, sw = wheelStage.offsetWidth, fit = Math.min(1.08, sh / (big ? 610 : 486));
+    var R = big ? Math.min(330, sw * 0.52) : 215, drop = big ? 128 : 46;
+    wheelBox.style.transform = 'scale(' + fit.toFixed(3) + ') rotateX(' + (-3 - pointer.sy * 3).toFixed(2) + 'deg) rotateY(' + (pointer.sx * 7).toFixed(2) + 'deg)';
+    var tall = Math.round((sh - (big ? 40 : 24)) / fit * 1.14);
+    if (pole._h !== tall) { pole._h = tall; pole.style.setProperty('--ph', tall + 'px'); }
+    pole.style.transform = 'translate3d(0,0,' + -R + 'px)';
+    stripes.style.transform = 'translate3d(0,' + ((f * 210 + t * 16) % STRIPE).toFixed(1) + 'px,0)';
+    rides.forEach(function (el, n) {
+      var d = n - f, a = d * 1.02, far = Math.abs(d);
+      if (far > 2.6) { if (el._far !== true) { el._far = true; el.style.visibility = 'hidden'; } return; }
+      if (el._far !== false) { el._far = false; el.style.visibility = 'visible'; }
+      el.style.transform = 'translate3d(' + (Math.sin(a) * (big ? R : 330)).toFixed(1) + 'px,' + (d * drop).toFixed(1) + 'px,' + ((Math.cos(a) - 1) * R).toFixed(1) + 'px) rotateY(' + (a * 34).toFixed(2) + 'deg) rotateZ(' + (clamp(d, -1, 1) * -4).toFixed(2) + 'deg)';
+      el.style.opacity = (1 - span(far, 1, 2.2)).toFixed(3);
+      el.style.setProperty('--dim', (smooth(span(far, 0.15, 1)) * 0.66).toFixed(3));
+      el.style.setProperty('--lift', (1 - smooth(span(far, 0.05, 0.9)) * 0.8).toFixed(3));
+    });
+    rail.style.setProperty('--at', (f / LAST).toFixed(3));
+    var now = Math.round(f);
+    if (now !== ride) { ride = now; turns.forEach(function (b, n) { b.classList.toggle('is-on', n === now); b.setAttribute('aria-pressed', String(n === now)); }); }
+  };
+  turns.forEach(function (b, n) {
+    b.addEventListener('click', function () {
+      var top = wheel.getBoundingClientRect().top + window.scrollY, len = wheel.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: top + len * (n / LAST + 0.04) / 1.08, behavior: 'smooth' });
+    });
+  });
+
   // A day at the shop: the sun climbs, crosses behind the phone and sets as a pearl moon.
   var hour = -1;
   var drawDay = function (p) {
@@ -306,6 +338,7 @@
     pointer.sy += (pointer.y - pointer.sy) * (1 - Math.exp(-dt * 5));
     if (near(hero)) drawHero(glide('hero', pinned(hero), dt), t);
     if (near(story, 0.2)) drawStory(glide('story', pinned(story), dt));
+    if (near(wheel, 0.2)) drawWheel(glide('wheel', pinned(wheel), dt), t);
     if (near(look, 0.2)) drawLook(glide('look', pinned(look), dt));
     if (near(dayS, 0.2)) drawDay(glide('day', pinned(dayS), dt));
     words.forEach(rise);
