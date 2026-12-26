@@ -67,18 +67,34 @@
   // ---- Gallery: a scroll strip that turns like a rack ----
   var track = $('#screens-track'), shots = $$('.shot', track), dirs = $$('.round');
   var step = function () { return shots[1].offsetLeft - shots[0].offsetLeft; };
+  var pointer = null; // set up below, once motion is on
+  var ticks = $$('[data-shot]'), flow = $('[data-flow]'), sayFor = $('[data-for]', flow), sayTitle = $('[data-title]', flow), sayLine = $('[data-line]', flow), front = -1, rackT = 0;
   var rack = function () {
-    var at = track.scrollLeft / step();
-    shots.forEach(function (s, i) {
-      if (reduce.matches) return;
-      var d = clamp(i - at, -3, 3), a = Math.min(1, Math.abs(d));
+    var at = track.scrollLeft / step(), now = clamp(Math.round(at), 0, shots.length - 1), w = shots[0].offsetWidth;
+    if (!reduce.matches) shots.forEach(function (s, i) {
+      var d = i - at, far = Math.abs(d), a = Math.min(1, far), k = smooth(a), out = Math.max(0, far - 1), side = d < 0 ? -1 : 1;
+      if (far > 4.5) { s.style.visibility = 'hidden'; return; }
+      s.style.visibility = '';
+      s.style.zIndex = 20 - Math.round(far * 2);
       s.firstElementChild.style.transform =
-        'translate3d(' + (-Math.sign(d) * a * 6).toFixed(2) + '%,0,' + (-a * 130 - Math.abs(d) * 40).toFixed(1) + 'px) rotateY(' + (-clamp(d, -1, 1) * 46).toFixed(2) + 'deg)';
-      s.lastElementChild.style.opacity = (1 - a * 0.85).toFixed(2);
+        'translate3d(' + (-side * w * (a * 0.02 + out * 0.36)).toFixed(1) + 'px,' + ((1 - k) * Math.sin(rackT * 1.1) * 5).toFixed(1) + 'px,' + ((1 - k) * 40 - k * 190 - out * 90).toFixed(1) + 'px) rotateY(' +
+        (-side * k * 50 + (1 - k) * (pointer ? pointer.sx * 12 : 0)).toFixed(2) + 'deg) rotateX(' + ((1 - k) * (pointer ? -pointer.sy * 6 : 0)).toFixed(2) + 'deg)';
+      s.style.setProperty('--dim', (k * 0.34 + Math.min(1, out / 2.6) * 0.5).toFixed(3));
     });
+    if (now !== front) {
+      front = now;
+      shots.forEach(function (s, i) { s.classList.toggle('is-on', i === now); });
+      ticks.forEach(function (b, i) { b.classList.toggle('is-on', i === now); b.setAttribute('aria-pressed', String(i === now)); });
+      sayFor.textContent = now < 6 ? 'For customers' : 'For shop owners';
+      sayTitle.textContent = shots[now].lastElementChild.textContent;
+      sayLine.textContent = shots[now].dataset.say;
+    }
     dirs[0].disabled = at < 0.1;
     dirs[1].disabled = at > shots.length - 1.1;
   };
+  var goShot = function (i) { track.scrollTo({ left: i * step(), behavior: reduce.matches ? 'auto' : 'smooth' }); };
+  ticks.forEach(function (b, i) { b.addEventListener('click', function () { goShot(i); }); });
+  shots.forEach(function (s, i) { s.addEventListener('click', function () { goShot(i); }); });
   dirs.forEach(function (b) {
     b.addEventListener('click', function () {
       track.scrollTo({ left: Math.round(track.scrollLeft / step() + Number(b.dataset.dir)) * step(), behavior: reduce.matches ? 'auto' : 'smooth' });
@@ -96,6 +112,7 @@
 
   // ---- From here on: motion ----
   root.classList.add('move');
+  track.scrollLeft = step() * 2;
 
   // Solid bodies for the phones: a stack of thin slices between front and back.
   var DEPTH = 13, SLICES = 7;
@@ -110,7 +127,7 @@
     }
   });
 
-  var pointer = { x: 0, y: 0, sx: 0, sy: 0 };
+  pointer = { x: 0, y: 0, sx: 0, sy: 0 };
   window.addEventListener('pointermove', function (e) {
     if (e.pointerType === 'touch') return;
     pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -343,6 +360,7 @@
     if (near(till)) till.style.setProperty('--print', smooth(glide('till', span(window.innerHeight - till.getBoundingClientRect().top, window.innerHeight * 0.12, window.innerHeight * 0.62), dt)).toFixed(3));
     if (near(look, 0.2)) drawLook(glide('look', pinned(look), dt));
     if (near(dayS, 0.2)) drawDay(glide('day', pinned(dayS), dt));
+    if (near(flow)) { rackT = t; rack(); }
     words.forEach(rise);
     tiles.forEach(function (el, i) {
       if (!near(el)) return;
@@ -357,11 +375,11 @@
       word.children[1].style.transform = 'translate3d(0,' + ((1 - up) * 90).toFixed(2) + '%,0)';
     }
     if (near(ctaGl, 0.3)) {
-      if (!ctaTried) { ctaTried = true; ctaMark = window.OGMark ? window.OGMark(ctaGl) : null; if (!ctaMark) ctaGl.style.display = 'none'; }
+      if (!ctaTried) { ctaTried = true; ctaMark = window.OGMark ? window.OGMark(ctaGl, { sharp: true }) : null; if (!ctaMark) ctaGl.style.display = 'none'; }
       if (ctaMark && near(ctaGl)) {
         var w = ctaMark.width(), h = ctaMark.height(), r = ctaGl.getBoundingClientRect();
         var k = smooth(span(window.innerHeight - r.top, 0, window.innerHeight * 0.8)), f = 1400;
-        ctaMark.draw({ time: t, x: w / 2, y: h * 0.47, focal: f, cam: [-0.17, 0.42, (f * MARK_W) / Math.min(w * 0.92, h * 1.2)],
+        ctaMark.draw({ time: t, x: w / 2, y: h * 0.485, focal: f, cam: [-0.17, 0.42, (f * MARK_W) / Math.min(w * 0.92, h * 1.06)],
           turn: [(1 - k) * -3 + Math.sin(t * 0.5) * 0.25 + pointer.sx * 0.4, 0.04 + pointer.sy * 0.15], tools: 1, snip: snipAt(t), light: lightAt(t), fade: k });
       }
     }

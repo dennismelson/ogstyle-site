@@ -60,7 +60,7 @@
     // March in the mark\'s own space. Returns premultiplied colour and coverage.
     'vec4 mark(vec3 ro,vec3 rd,mat3 M,int far){',
     ' vec3 o=ro*M,d=rd*M;',
-    ' float b=dot(o-vec3(-.1,.3,0.),d),c=dot(o-vec3(-.1,.3,0.),o-vec3(-.1,.3,0.))-5.6,h=b*b-c;',
+    ' float b=dot(o-vec3(-.1,.3,0.),d),c=dot(o-vec3(-.1,.3,0.),o-vec3(-.1,.3,0.))-6.6,h=b*b-c;',
     ' if(h<0.)return vec4(0.);h=sqrt(h);float t=max(-b-h,.02),tm=-b+h;if(tm<0.)return vec4(0.);',
     ' float m,near=1e3;bool hit=false;',
     ' for(int i=0;i<88;i++){if(far==1&&i>38)break;vec3 p=o+d*t;float r=map(p);near=min(near,r/t);',
@@ -135,7 +135,7 @@
       .forEach(function (n) { u[n] = gl.getUniformLocation(prog, n); });
 
     var fine = window.matchMedia('(min-width: 900px) and (pointer: fine)').matches;
-    var ratio = Math.min(window.devicePixelRatio || 1, fine ? 1.5 : 1.25);
+    var ratio = Math.min(window.devicePixelRatio || 1, opts.sharp ? 2 : fine ? 1.5 : 1.25), least = opts.sharp ? 1.1 : 0.8;
     var slow = 0, last = 0, w = 0, h = 0;
 
     var size = function () {
@@ -158,7 +158,7 @@
         var now = performance.now();
         if (last && now - last < 200) {
           slow = slow * 0.92 + (now - last) * 0.08;
-          if (slow > 27 && ratio > 0.8) { ratio *= 0.82; fine = fine && ratio > 0.95; slow = 16; size(); }
+          if (slow > 27 && ratio > least) { ratio *= 0.82; fine = fine && ratio > 0.95; slow = 16; size(); }
         }
         last = now;
         gl.uniform2f(u.uRes, canvas.width, canvas.height);
