@@ -174,11 +174,22 @@
   // The O's centre in the mark, and the widest the mark gets.
   var RING = [-1.025, -0.15], MARK_W = 4.15;
 
+  // On a wide screen the mark takes the room the headline leaves it.
+  var room = null, title = $('.hero__title');
+  var measure = function () {
+    var r = document.createRange(), right = 0;
+    $$('span', title).forEach(function (s) { r.selectNodeContents(s); right = Math.max(right, r.getBoundingClientRect().width); });
+    room = title.getBoundingClientRect().left + right + 36;
+  };
+  window.addEventListener('resize', function () { room = null; });
+  if (document.fonts) document.fonts.ready.then(function () { room = null; });
+
   var drawHero = function (p, t) {
+    if (room === null) measure();
     var w = window.innerWidth, h = window.innerHeight, big = wide.matches;
     var fly = smooth(span(p, 0.06, 0.68)), intro = 1 - Math.pow(1 - clamp(t / 1.8, 0, 1), 3);
     var focal = Math.max(w * 0.8, h) * 1.25;
-    var markPx = big ? Math.min(w * 0.46, h * 0.9) : h < 700 ? Math.min(w * 0.6, h * 0.27) : Math.min(w * 0.82, h * (w < 600 ? 0.38 : 0.46));
+    var free = w - room - 28, markPx = big ? Math.min(w * 0.46, h * 0.9, free) : h < 700 ? Math.min(w * 0.6, h * 0.27) : Math.min(w * 0.82, h * (w < 600 ? 0.38 : 0.46));
     var d0 = (focal * MARK_W) / markPx;
     var dist = mix(d0, -0.9, Math.pow(fly, 0.8));
     dist += (1 - intro) * d0 * 0.7;
@@ -187,7 +198,7 @@
       gl.style.visibility = dist < -0.7 ? 'hidden' : 'visible';
       if (dist >= -0.7) mark.draw({
         time: t,
-        x: mix(big ? w * 0.745 : w * 0.5, w / 2, aim),
+        x: mix(big ? Math.max(w * 0.745, room + markPx / 2) : w * 0.5, w / 2, aim),
         y: mix(big ? h * 0.46 : h < 700 ? h * 0.225 : h * (w < 600 ? 0.265 : 0.33), big ? h * 0.5 : h * 0.62, aim),
         focal: focal,
         cam: [mix(-0.17, RING[0], aim), mix(0.42, RING[1], aim), dist],
