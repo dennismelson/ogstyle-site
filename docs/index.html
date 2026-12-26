@@ -45,7 +45,7 @@
     <script src="mark.js" defer></script>
     <script src="landing.js" defer></script>
   </head>
-  <body>
+  <body id="top">
     <!-- Icons: Lucide (https://lucide.dev), ISC licence, copied as inline symbols. -->
     <svg class="sprite" aria-hidden="true" focusable="false">
       <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
@@ -66,6 +66,7 @@
       <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
       <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-call" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
       <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
       <symbol id="i-play" viewBox="0 0 24 24"><path d="M4.5 2.8 14.2 12l-9.7 9.2c-.4-.2-.7-.7-.7-1.3V4.1c0-.6.3-1.1.7-1.3Z" fill="currentColor" stroke="none" opacity=".85"/><path d="m17.3 8.9-3.1 3.1 3.1 3.1 3.4-1.9c.9-.5.9-1.9 0-2.4Z" fill="currentColor" stroke="none"/><path d="M4.5 2.8c.3-.2.8-.2 1.2 0l11.6 6.1-3.1 3.1Zm0 18.4 9.7-9.2 3.1 3.1-11.6 6.1c-.4.2-.9.2-1.2 0Z" fill="currentColor" stroke="none" opacity=".65"/></symbol>
       <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
@@ -83,7 +84,7 @@
 
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="nav" id="top">
+    <header class="nav">
       <div class="bar">
         <a class="logo" href="#top" aria-label="OGSTYLE home"><img class="logo__og" src="assets/logo-3d.webp" width="360" height="212" alt="" /><span class="logo__style" aria-hidden="true">STYLE</span></a>
         <!-- The app's own menu: a glass bar with a lit capsule that glides to where you are.
@@ -532,6 +533,7 @@
           </nav>
           <div class="footer__col">
             <h3>Talk to us</h3>
+            <a class="call" href="tel:+919042911663"><span class="tile3 tile3--gold" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg></span><span><strong>90429 11663</strong><small><i aria-hidden="true"></i>Call us, 24/7</small></span></a>
             <ul>
               <li><a href="https://wa.me/919042911663" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg> WhatsApp</a></li>
               <li><a href="mailto:support@ogstyle.app"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> support@ogstyle.app</a></li>
