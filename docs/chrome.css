@@ -202,7 +202,7 @@
 .footer__word span { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(180deg, #ffffff 12%, #b9bec1 50%, rgba(120, 128, 133, 0.12) 96%); padding-bottom: 0.08em; }
 .footer__word span:first-child { background-image: linear-gradient(180deg, #fbe6b8 12%, #d8a64a 50%, rgba(142, 101, 24, 0.12) 96%); }
 /* Call us, any hour: the scissors clock, and three ways in. */
-.care { display: grid; gap: 28px; align-items: center; justify-items: center; margin-bottom: clamp(48px, 6vw, 84px); padding: clamp(28px, 4vw, 52px) clamp(18px, 4vw, 56px); border-radius: 32px; text-align: center; border: 1px solid var(--line); border-top-color: rgba(239, 197, 120, 0.5); background: radial-gradient(70% 120% at 12% 0%, rgba(216, 166, 74, 0.24), transparent 66%), linear-gradient(168deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015) 50%), #0f1417; }
+.care { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; justify-items: center; margin-bottom: clamp(48px, 6vw, 84px); padding: clamp(28px, 4vw, 52px) clamp(18px, 4vw, 56px); border-radius: 32px; text-align: center; border: 1px solid var(--line); border-top-color: rgba(239, 197, 120, 0.5); background: radial-gradient(70% 120% at 12% 0%, rgba(216, 166, 74, 0.24), transparent 66%), linear-gradient(168deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015) 50%), #0f1417; }
 .clock { width: clamp(190px, 21vw, 270px); height: auto; overflow: visible; filter: drop-shadow(0 30px 30px rgba(0, 0, 0, 0.7)); }
 .clock g { transform-origin: 0 0; }
 .clock__h, .clock__m, .clock__bead { transition: transform 1.6s var(--ease); }
@@ -278,3 +278,5 @@
 }
 @media (min-width: 900px) { .footer__top { grid-template-columns: minmax(0, 2fr) 1fr 1fr; } .footer__brand { grid-column: auto; } .footer__top > nav { justify-self: end; } }
 @media (min-width: 1100px) and (max-width: 1239.98px) { .care { grid-template-columns: auto 1fr minmax(300px, 320px); gap: 32px; padding-inline: 32px; } }
+.nav__cta { white-space: nowrap; }
+@media (max-width: 379.98px) { .bar { gap: 6px; } .bar__end { gap: 7px; } .bar .btn--sm { padding-inline: 14px; } .bar .logo { gap: 5px; } .bar .logo__og { height: 30px; } .bar .logo__style { font-size: 1.25rem; } .reach b { font-size: var(--t-ui); } .reach { gap: 11px; padding-right: 14px; } }
