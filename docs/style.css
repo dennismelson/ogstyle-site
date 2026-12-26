@@ -1,5 +1,5 @@
 /*
- * OGSTYLE document site. Legibility first: one column, system fonts, no
+ * OGSTYLE document pages (header and footer: chrome.css). Legibility first: one column, system fonts, no
  * third-party requests (the privacy page should not hand a visitor's IP to a
  * font CDN). Colours take their cue from the app's tokens (mobile/src/theme/
  * tokens.ts — brass on near-black), lightened for reading by default and
@@ -42,6 +42,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -59,58 +60,15 @@ body {
   padding: 0 1rem;
 }
 
-/* ── header / footer ─────────────────────────────────────────────── */
-
-.site-header {
-  border-bottom: 1px solid var(--rule);
+/* No fade behind the phone menu here: these pages can be light above a dark footer. */
+.nav::after {
+  display: none;
 }
 
-.site-header .wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 3.5rem;
-}
-
-.wordmark {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Noto Serif', serif;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  font-size: 1.25rem;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.wordmark span {
-  color: var(--accent);
-}
-
-.wordmark img {
-  display: block;
-  height: 36px;
-  width: auto;
-}
-
-.site-footer {
-  margin-top: 4rem;
-  border-top: 1px solid var(--rule);
-  padding: 2rem 0 3rem;
-  font-size: 0.9375rem;
-  color: var(--muted);
-}
-
-.site-footer nav ul {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1.25rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-}
-
-.site-footer p {
-  margin: 0.25rem 0;
+/* Room for the floating header (chrome.css). */
+main.wrap {
+  padding-top: 88px;
+  padding-bottom: 72px;
 }
 
 /* ── type ───────────────────────────────────────────────────────── */
@@ -150,8 +108,7 @@ li + li {
 }
 
 /* Inline link rows: the list spacing above must not offset flex items. */
-.hero-links li + li,
-.site-footer nav li + li {
+.hero-links li + li {
   margin-top: 0;
 }
 
@@ -371,7 +328,6 @@ address {
     --muted: #333;
     --accent: #000;
   }
-  .site-header nav,
   .toc {
     display: none;
   }

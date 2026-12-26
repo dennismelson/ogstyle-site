@@ -1,0 +1,217 @@
+/* The header and footer of every OGSTYLE page, and what they are made of (fonts, tokens, buttons,
+   icon tiles). Loaded before landing.css on the home page and before style.css on the others. */
+
+/* ---------- Fonts: self-hosted woff2 subsets (OFL, licences in fonts/) ---------- */
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('fonts/bodoni-moda-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('fonts/bodoni-moda-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('fonts/bodoni-moda-500-italic.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('fonts/archivo-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('fonts/archivo-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans Tamil';
+  src: url('fonts/noto-sans-tamil-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0B80-0BFF, U+200C-200D, U+25CC;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  --ink: #07090a;
+  --ink-2: #0d1113;
+  --ink-3: #151b1f;
+  --line: rgba(233, 226, 211, 0.13);
+  --gold: #d8a64a;
+  --gold-hi: #efc578;
+  --gold-lo: #8e6518;
+  --pearl: #f3f1ec;
+  --text-2: rgba(243, 241, 236, 0.76);
+  --text-3: rgba(243, 241, 236, 0.62);
+  --on-gold: #14100a;
+  --display: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  --body: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --tamil: 'Noto Sans Tamil', 'Tamil Sangam MN', 'Latha', sans-serif;
+  --gutter: 20px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --phone: clamp(210px, 62vw, 290px);
+}
+@media (min-width: 640px) { :root { --gutter: 32px; } }
+@media (min-width: 1100px) { :root { --gutter: 48px; } }
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon {
+  width: 1.25em; height: 1.25em; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.container { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--gutter); }
+.container--narrow { max-width: 940px; }
+
+.skip {
+  position: absolute; left: var(--gutter); top: -100px; z-index: 100;
+  padding: 10px 16px; border-radius: 10px;
+  background: var(--gold); color: var(--on-gold); font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 12px 26px;
+  border: 1px solid transparent; border-radius: 999px;
+  font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none; cursor: pointer;
+  transition: transform 0.35s var(--ease), background-color 0.25s, border-color 0.25s;
+}
+.btn--sm { min-height: 44px; padding: 8px 20px; font-size: 0.9375rem; }
+.btn--brass { background: linear-gradient(178deg, #f7dca0, var(--gold) 55%, #c08f35); color: var(--on-gold); }
+.btn--ghost { border-color: var(--line); color: var(--pearl); background: rgba(7, 9, 10, 0.5); }
+
+/* ---------- Icon tiles: the app's own (gold when lit, steel when not) ---------- */
+.tile3 {
+  display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 11px; color: #cfd4d6;
+  background: linear-gradient(170deg, #4a5358, #252c30 48%, #171c1f);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.5), 0 5px 10px -5px rgba(0, 0, 0, 0.9);
+}
+.tile3 .icon { width: 18px; height: 18px; }
+.tile3--gold, .is-on > .tile3, [aria-pressed='true'] > .tile3 {
+  color: var(--on-gold); background: linear-gradient(170deg, #fbe6b8, #dfae54 46%, #a87a28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(80, 52, 8, 0.6), 0 8px 16px -8px rgba(216, 166, 74, 0.7);
+}
+.tile3--big { width: 60px; height: 60px; border-radius: 19px; }
+.tile3--big .icon { width: 30px; height: 30px; }
+
+/* ---------- Header: one floating glass bar; the menu is the app's tab bar ---------- */
+.nav { position: fixed; inset: 12px 0 auto; z-index: 50; padding-inline: max(12px, calc((100vw - 1320px) / 2)); }
+.bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 7px 10px 7px 16px; }
+/* The glass sits on ::before, so the phone's fixed tab bar is not trapped inside the filter. */
+.bar::before, .tabs::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02) 42%, rgba(255, 255, 255, 0)), rgba(17, 21, 24, 0.86);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid rgba(233, 226, 211, 0.14); border-top-color: rgba(239, 197, 120, 0.62);
+  box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.95);
+}
+.logo { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; color: var(--pearl); }
+.logo__og { height: 40px; width: auto; }
+.logo__style { font: 600 1.75rem/1 var(--display); letter-spacing: 0.05em; transform: translateY(1px); }
+.logo--big .logo__og { height: 72px; }
+.logo--big .logo__style { font-size: 3.125rem; transform: translateY(2px); }
+.tabs { display: flex; }
+.tab {
+  position: relative; display: flex; align-items: center; justify-content: center; text-decoration: none;
+  color: var(--text-2); font-weight: 600; white-space: nowrap; transition: color 0.25s;
+}
+.tab.is-on { color: var(--gold-hi); }
+.tabs__lamp {
+  position: absolute; top: 0; left: 0; width: 0; opacity: 0; border-radius: 18px;
+  border: 1px solid rgba(239, 197, 120, 0.6);
+  background: linear-gradient(180deg, rgba(216, 166, 74, 0.34), rgba(216, 166, 74, 0.1));
+  box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.35);
+}
+.tabs__lamp.is-set { transition: transform 0.55s var(--ease), width 0.55s var(--ease), opacity 0.3s; }
+@media (max-width: 1023.98px) {
+  .bar { min-height: 58px; padding: 5px 7px 5px 12px; }
+  .bar .logo__og { height: 35px; }
+  .bar .logo__style { font-size: 1.5rem; }
+  .tabs {
+    position: fixed; z-index: 50; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 520px; margin-inline: auto;
+    padding: 6px; isolation: isolate;
+  }
+  .tab { flex: 1 1 0; min-width: 0; min-height: 60px; flex-direction: column; gap: 5px; font-size: 0.75rem; line-height: 1.1; }
+  .tab--how { display: none; }
+  /* The page fades out before it reaches the bar, as in the app. */
+  .nav::after { content: ''; position: fixed; inset: auto 0 0; height: 118px; pointer-events: none; background: linear-gradient(transparent, var(--bg, var(--ink)) 78%); transition: opacity 0.3s; }
+  .on-day .nav::after { opacity: 0; }
+  .tabs__lamp { height: 60px; margin: 6px 0; }
+}
+@media (min-width: 1024px) {
+  .bar { isolation: isolate; }
+  .tabs { position: relative; gap: 2px; }
+  .tabs::before, .tab--home { display: none; }
+  .tab { gap: 9px; min-height: 48px; padding: 0 15px 0 8px; font-size: 0.9375rem; }
+  .tab:hover { color: var(--pearl); }
+  .tab.is-on:hover { color: var(--gold-hi); }
+  .tabs__lamp { height: 48px; border-radius: 16px; }
+}
+@media (min-width: 1024px) and (max-width: 1159.98px) { .tab { padding-inline: 12px; } .tab .tile3 { display: none; } }
+.more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; text-decoration: none; }
+.more .icon { transition: transform 0.35s var(--ease); }
+.more:hover .icon { transform: translateX(4px); }
+
+.round { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--line); background: none; cursor: pointer; transition: border-color 0.25s, transform 0.35s var(--ease); }
+.round:hover { border-color: var(--gold); }
+.round:active { transform: scale(0.94); }
+.round:disabled { opacity: 0.35; cursor: default; }
+
+/* ---------- Footer ---------- */
+.footer { position: relative; overflow: clip; border-top: 1px solid rgba(239, 197, 120, 0.3); background: radial-gradient(70% 60% at 50% 100%, rgba(216, 166, 74, 0.2), transparent 75%), linear-gradient(#0d1214, #07090a); padding-top: clamp(56px, 7vw, 96px); }
+.footer__top { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 24px; }
+.footer__brand { grid-column: 1 / -1; display: grid; gap: 16px; justify-items: start; color: var(--text-2); max-width: 24em; }
+.footer__col h3 { font: 500 1.375rem/1.2 var(--display); color: var(--gold-hi); margin-bottom: 10px; }
+.footer__col:last-child { grid-column: 1 / -1; }
+.footer__col a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text-2); text-decoration: none; transition: color 0.2s; }
+.footer__col a:hover { color: var(--gold-hi); }
+.footer__col .icon { color: var(--gold); }
+.footer__word {
+  display: flex; justify-content: center; margin: clamp(40px, 6vw, 72px) 0 0; font: 600 min(18.6vw, 268px)/0.8 var(--display); letter-spacing: -0.02em; user-select: none;
+  padding-top: 0.06em; overflow: clip;
+}
+.footer__word span { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(180deg, #ffffff 12%, #b9bec1 50%, rgba(120, 128, 133, 0.12) 96%); padding-bottom: 0.08em; }
+.footer__word span:first-child { background-image: linear-gradient(180deg, #fbe6b8 12%, #d8a64a 50%, rgba(142, 101, 24, 0.12) 96%); }
+.footer__base { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0 28px; border-top: 1px solid var(--line); color: var(--text-3); font-size: 0.9375rem; }
+.footer__base .round { flex: none; color: var(--gold-hi); }
+@media (min-width: 900px) {
+  .footer__top { grid-template-columns: 1.7fr 1fr 1fr 1.2fr; gap: 40px; }
+  .footer__brand, .footer__col:last-child { grid-column: auto; }
+}
+@media (max-width: 1023.98px) { .footer { padding-bottom: 86px; } }
+
+.tamil { margin-top: 14px; font-family: var(--tamil); font-size: 1.125rem; color: var(--gold-hi); }
+
+/* Inside the policy pages: their reading styles must not leak into the header and footer. */
+.nav, .footer { font: 400 1.0625rem/1.6 var(--body); color: var(--pearl); -webkit-font-smoothing: antialiased; }
+.nav a:focus-visible, .footer a:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 4px; border-radius: 6px; }
+.footer h3 { margin-top: 0; padding: 0; letter-spacing: normal; }
+.footer ul { list-style: none; margin: 0; padding: 0; }
+.footer li + li { margin: 0; }
+.footer p { margin: 0; }
+.footer .tamil { color: var(--gold-hi); }
+.footer .footer__word { margin-top: clamp(40px, 6vw, 72px); }
+.footer__legal { display: grid; gap: 4px; }
+.footer__base a:not(.round) { color: inherit; }
+@media print {
+  .nav, .footer__top, .footer .footer__word, .footer .round { display: none; }
+  .footer { background: none; padding: 0; }
+  .footer__base { color: #000; }
+}
