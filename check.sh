@@ -15,6 +15,9 @@ echo
 echo "== CA notes in the public pages (must be zero; kept in trim-time docs/CA-NOTES.md) =="
 if grep -rnI 'CA:' . ; then fail=1; else echo "none"; fi
 echo
+echo "== Tamil pages not yet reviewed (must be zero to publish) =="
+if grep -rln --include=*.html 'TAMIL-REVIEW' . ; then fail=1; else echo "none"; fi
+echo
 echo "== FILL-IN comments =="
 grep -rn --include=*.html 'FILL-IN' . || echo "none"
 echo

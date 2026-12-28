@@ -57,3 +57,11 @@ What it would take: a human translation by someone who writes legal Tamil
 language link on each page; a clause that the English version prevails; and
 the same version number on both so they move in lockstep. Build effort is
 about a day once the translation exists — the translation is the real cost.
+
+## Search
+
+`sitemap.xml` and `robots.txt` list the public pages. After a publish, run
+`./indexnow.py <the commit that was live before>` to see the changed pages, and
+add `--send` to tell Bing. `llms.txt` is a short summary for AI assistants.
+A Tamil page with a `TAMIL-REVIEW` line has not been read by a native speaker
+yet, and `check.sh` fails until it has.

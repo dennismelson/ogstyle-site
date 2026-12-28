@@ -1,4 +1,70 @@
+# Public pages are open to search engines and AI assistants. A bot obeys only its own group,
+# so every group repeats the closed paths.
+
+User-agent: Googlebot
+Disallow: /admin/
+Disallow: /api/
+Disallow: /account/
+Allow: /
+
+User-agent: Google-Extended
+Disallow: /admin/
+Disallow: /api/
+Disallow: /account/
+Allow: /
+
+User-agent: Bingbot
+Disallow: /admin/
+Disallow: /api/
+Disallow: /account/
+Allow: /
+
+User-agent: OAI-SearchBot
+Disallow: /admin/
+Disallow: /api/
+Disallow: /account/
+Allow: /
+
+User-agent: ChatGPT-User
+Disallow: /admin/
+Disallow: /api/
+Disallow: /account/
+Allow: /
+
+User-agent: GPTBot
+Disallow: /admin/
+Disallow: /api/
+Disallow: /account/
+Allow: /
+
+User-agent: Claude-SearchBot
+Disallow: /admin/
+Disallow: /api/
+Disallow: /account/
+Allow: /
+
+User-agent: Claude-User
+Disallow: /admin/
+Disallow: /api/
+Disallow: /account/
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /admin/
+Disallow: /api/
+Disallow: /account/
+Allow: /
+
+User-agent: PerplexityBot
+Disallow: /admin/
+Disallow: /api/
+Disallow: /account/
+Allow: /
+
 User-agent: *
+Disallow: /admin/
+Disallow: /api/
+Disallow: /account/
 Allow: /
 
 Sitemap: https://ogstyle.app/sitemap.xml

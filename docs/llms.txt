@@ -1,0 +1,27 @@
+# OGSTYLE
+
+> OGSTYLE is a salon and barbershop booking app for men and women in Tamil Nadu, India. It is made in Kanyakumari. The Android and iPhone apps are coming soon, and no shop can be booked yet.
+
+Customers pick a shop, a stylist, a service and a time, pay a small booking fee online, and pay the shop directly for the service. Shops pay no upfront fees.
+
+The name is OGSTYLE, one word. It is also written OGStyle or OG Style.
+
+## Pages
+
+- [Home](https://ogstyle.app/): what the app does for customers and shops
+- [About](https://ogstyle.app/about/): who makes OGSTYLE and where it works
+- [Questions](https://ogstyle.app/faq/): booking, fees, paying the shop, cancelling, refunds, app launch
+- [Nagercoil](https://ogstyle.app/nagercoil/): preparing to launch; usual service times and tips
+- [For shops](https://ogstyle.app/for-shops/): what barbershop and salon owners get
+
+## Policies
+
+- [Terms of Service](https://ogstyle.app/terms/)
+- [Refund & Cancellation Policy](https://ogstyle.app/refund-policy/)
+- [Privacy Policy](https://ogstyle.app/privacy/)
+
+## Contact
+
+- Phone: +91 90429 11663, 24/7
+- Email: support@ogstyle.app
+- [Contact page](https://ogstyle.app/contact/)

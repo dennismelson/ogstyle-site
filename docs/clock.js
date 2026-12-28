@@ -16,7 +16,8 @@
     turn(bead, m / 4 + 180);
     if (still) second.style.display = 'none'; else turn(second, (s - base * 60) % 3600 * 6);
     bead.classList.toggle('is-moon', h24 < 6 || h24 >= 18);
-    text.textContent = "It's " + (h24 % 12 || 12) + ':' + ('0' + (Math.floor(m) % 60)).slice(-2) + (h24 < 12 ? ' AM' : ' PM') + ". We're open.";
+    var now = (h24 % 12 || 12) + ':' + ('0' + (Math.floor(m) % 60)).slice(-2) + (h24 < 12 ? ' AM' : ' PM');
+    text.textContent = document.documentElement.lang === 'ta' ? 'இப்போது ' + now + '. திறந்திருக்கிறோம்.' : "It's " + now + ". We're open.";
   };
   var timer = 0;
   var go = function () { if (!timer) { show(); timer = setInterval(show, 1000); } };

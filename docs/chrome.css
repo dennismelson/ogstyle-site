@@ -308,3 +308,14 @@
 .reach b { white-space: nowrap; }
 @media (max-width: 699.98px) { .reach.reach--mail b { display: none; } .reach.reach--mail small { display: block; color: var(--pearl); font-weight: 600; font-size: var(--t-small); } .care__now { font-size: 0.875rem; gap: 8px; } }
 @media (min-width: 1200px) { .care__ways { grid-template-columns: 1fr 1fr 1.2fr; max-width: 770px; } }
+
+/* Social links */
+.social { display: flex; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; color: var(--gold-hi); border: 1px solid var(--line); background: linear-gradient(170deg, #232b30, #141a1d); transition: border-color 0.25s, transform 0.35s var(--ease); }
+.social a:hover { border-color: var(--gold-hi); transform: translateY(-2px); }
+.social .icon { width: 21px; height: 21px; }
+
+/* Tamil pages: the Tamil font first, and room for its taller letters */
+html[lang='ta'] { --display: 'Bodoni Moda', 'Noto Sans Tamil', serif; --body: 'Archivo', 'Noto Sans Tamil', sans-serif; }
+html[lang='ta'] body { overflow-wrap: anywhere; }
+html[lang='ta'] .tab > span:last-child { font-size: 0.6875rem; }
