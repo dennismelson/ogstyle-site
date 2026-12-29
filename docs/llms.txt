@@ -13,6 +13,7 @@ The name is OGSTYLE, one word. It is also written OGStyle or OG Style.
 - [Questions](https://ogstyle.app/faq/): booking, fees, paying the shop, cancelling, refunds, app launch
 - [Nagercoil](https://ogstyle.app/nagercoil/): preparing to launch; usual service times and tips
 - [For shops](https://ogstyle.app/for-shops/): what barbershop and salon owners get
+- [Early access list](https://ogstyle.app/early-access/): customers and shop owners can leave their number to hear first
 
 ## Policies
 
