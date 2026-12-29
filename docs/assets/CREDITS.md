@@ -3,18 +3,19 @@
 ## App screenshots (`screens/`)
 
 Captured 2026-12-26 from the real OGSTYLE app (Android emulator, debug build,
-app 0.22.0) against a **scratch database with demo data only**
+app 0.22.0), and again on 2026-12-29 at full size (1080 x 2400), against a **scratch database with demo data only**
 (trim-time `SEED_PROFILE=screens`). No real customers, shops, phone numbers or
 bookings appear. Shop, staff and customer names are made up, and so are the
 prices, takings, reviews and ratings. The page says so under the screenshots.
 
 - Location was mocked to Nagercoil. Shops show their area only, with no street
   address.
-- `02-home` to `07-review` are the customer's screens, `08-owner-dashboard`,
+- `04-shop` and `10-shop-light` are from 2026-12-26; the rest are from 2026-12-29.
+- `02-home` to `07-review` and `12-shop` are the customer's screens, `08-owner-dashboard`,
   `09-owner-manage` and `11-owner-calendar` the shop owner's. `10-shop-light`
   is the same shop as `04-shop` in the Light theme.
-- The booking shown is a ₹350 booking: ₹20 booking fee online, the full
-  ₹350 at the shop.
+- The booking shown is a ₹330 booking: ₹20 booking fee online, the full
+  ₹330 at the shop.
 
 The shop photos inside the screenshots are free stock photos, listed below.
 They are placeholders until real shop photos replace them.

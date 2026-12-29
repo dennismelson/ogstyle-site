@@ -135,7 +135,7 @@
       .forEach(function (n) { u[n] = gl.getUniformLocation(prog, n); });
 
     var fine = window.matchMedia('(min-width: 900px) and (pointer: fine)').matches;
-    var ratio = Math.min(window.devicePixelRatio || 1, opts.sharp ? 2 : fine ? 1.5 : 1.25), least = opts.sharp ? 1.1 : 0.8;
+    var ratio = Math.min(window.devicePixelRatio || 1, opts.sharp || fine ? 2 : 1.5), least = opts.sharp || fine ? 1.1 : 0.9;
     var slow = 0, last = 0, w = 0, h = 0;
 
     var size = function () {
